@@ -2,7 +2,9 @@
 
 Site pessoal com meus projetos, onde já trabalhei, certificados e contato. Está em português e em inglês.
 
-Endereço: https://SEU-ENDERECO.vercel.app
+[![Página inicial do site de Guilherme Silvestre](shots/site.jpg)](https://portifolioguilhermesilvestre.vercel.app/)
+
+Endereço: https://portifolioguilhermesilvestre.vercel.app
 
 ## Como foi feito
 
