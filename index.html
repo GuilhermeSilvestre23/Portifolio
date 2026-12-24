@@ -578,7 +578,7 @@ function render(){
   let ci=0;
   $("s4").innerHTML=`<div class="ct0"><h2 style="margin:0">${esc(L.h4)}</h2><p>${esc(L.h4p)}</p></div>
    <div id="cs" aria-hidden="true">${cs.map((c,i)=>`<div class="cc" data-i="${i}"><img src="${esc(c.img)}" alt="" draggable="false"></div>`).join("")}</div>
-   <div class="cap"><div><div class="m" id="cg"></div><h3 id="ch"></h3></div><div class="bt"><button class="sh ar" type="button" data-st="-1" aria-label="${esc(V.prv)}">←</button><span class="m" id="cq"></span><button class="sh ar" type="button" data-st="1" aria-label="${esc(V.nxt)}">→</button><button class="sh" type="button" id="big">${esc(V.big)}</button><button class="sh" id="play" type="button"></button></div></div>
+   <div class="cap"><div><div class="m" id="cg"></div><h3 id="ch"></h3></div></div>
    <div class="cx" id="cx">${L.certs.map(([g,items])=>`<div><h4>${esc(g)}</h4><ul>${items.map(x=>`<li><button type="button" data-ci="${ci++}">${esc(x[0])}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
   vt.on=-1;
   playLabel();
@@ -663,7 +663,7 @@ function vitrine(t){
   const on=vtI(),b=$("cx").querySelectorAll("button");
   if(on!==vt.on){
     vt.on=on;const L=T[lang];let j=on;const g=L.certs.find(x=>{if(j<x[1].length)return true;j-=x[1].length}),c=g[1][j];
-    $("cg").textContent=g[0]+" · "+c[1];$("ch").textContent=c[0];$("cq").textContent=(on+1)+"/"+n;
+    $("cg").textContent=g[0]+" · "+c[1];$("ch").textContent=c[0];
     b.forEach((x,i)=>{x.classList.toggle("on",i===on);x.setAttribute("aria-current",i===on)});
   }
   b[on].style.setProperty("--t",vt.paused?0:cl(vt.clock/STEP).toFixed(3));
