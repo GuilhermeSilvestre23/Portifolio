@@ -637,7 +637,7 @@ function openCert(i){
 }
 function closeM(){const m=$("modal");if(!m.classList.contains("on"))return;m.classList.remove("on");lock();certI=-1;if(mFrom&&mFrom.isConnected)mFrom.focus({preventScroll:true});mFrom=null}
 /* certificados: vitrine que passa sozinha, em volta infinita. pos é a posição atual, em certificados; goal, para onde vai */
-const vt={pos:0,goal:0,n:0,on:-1,last:0,clock:0,paused:reduce,drag:null,tab:false,tx:0,ty:0,mx:0,my:0},STEP=1000,HOLD=3000; /* STEP: tempo de cada certificado, em ms; HOLD: espera a mais depois de uma escolha do visitante */
+const vt={pos:0,goal:0,n:0,on:-1,last:0,clock:0,paused:reduce,drag:null,tab:false,tx:0,ty:0,mx:0,my:0},STEP=1200,HOLD=2500; /* STEP: tempo de cada certificado, em ms; HOLD: espera a mais depois de uma escolha do visitante */
 let dragged=false;
 const wrapN=(d,n)=>d-n*Math.round(d/n),vtI=()=>((Math.round(vt.goal)%vt.n)+vt.n)%vt.n;
 function vtGo(i){if(!vt.n)return;vt.goal=Math.round(vt.goal);vt.goal+=wrapN(i-vt.goal,vt.n);vt.clock=-HOLD}
