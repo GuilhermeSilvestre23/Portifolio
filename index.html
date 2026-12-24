@@ -7,13 +7,15 @@
 <meta name="description" content="Portfólio de Guilherme Silvestre, estudante de Ciência da Computação na CESAR School, em Recife. Projetos em equipe, trabalhos, certificados e contato.">
 <meta name="theme-color" content="#0d0d0d">
 <!-- Depois de publicar, troque "og-image.png" pelo endereço completo (https://ENDERECO.vercel.app/og-image.png) em og:image e twitter:image. -->
+<link rel="canonical" href="https://portifolioguilhermesilvestre.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://portifolioguilhermesilvestre.vercel.app/">
 <meta property="og:site_name" content="Guilherme Silvestre">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Guilherme Silvestre · Ciência da Computação">
 <meta property="og:description" content="Portfólio de Guilherme Silvestre, estudante de Ciência da Computação na CESAR School, em Recife. Projetos em equipe, trabalhos, certificados e contato.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://portifolioguilhermesilvestre.vercel.app/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guilherme Silvestre · Ciência da Computação">
 <meta name="twitter:description" content="Portfólio de Guilherme Silvestre, estudante de Ciência da Computação na CESAR School, em Recife. Projetos em equipe, trabalhos, certificados e contato.">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:image" content="https://portifolioguilhermesilvestre.vercel.app/og-image.png">
 <meta name="twitter:image:alt" content="Nome Guilherme Silvestre em letras grandes, com Ciência da Computação, CESAR School e Recife abaixo">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -866,8 +868,8 @@ sizes();setLang(lang);lock();intro();requestAnimationFrame(frame);requestAnimati
 /* ===== fita de fios que atravessa a revista em ondas e fecha em anel no contato =====
    u anda ao longo do fio e v entre os fios. S vai de 0 (capa) a 6 (contato). */
 (function escultura(){
-  const cv=$("esc"),g=cv.getContext("webgl2",{antialias:true,alpha:true,powerPreference:"low-power"});
-  if(!g){cv.remove();return}
+  let cv=$("esc"),g=null,c2=null;
+  try{g=cv.getContext("webgl2",{antialias:true,alpha:true,powerPreference:"low-power"})}catch(e){}
   const VS=`#version 300 es
 precision highp float;
 in vec3 a;uniform float T,S,A,DU,AL,SC;uniform vec2 M,R,O;uniform float VT;out float vs,hw;out vec4 col;
@@ -879,12 +881,12 @@ vec3 percurso(vec2 q){
   float e=fecho(),l=(q.x-.5)*14.,x=l+S*4.6,g=q.y-.5,th=max(e*2.*PI,.001),fi=(q.x-.5)*th,t=(q.x-.5)*2.*PI+(VT>.5?PI:PI*.5);
   float w=mix(.5+1.15*pow(.5+.5*sin(x*.68+1.2),1.6),PI*(.5+.13*sin(t*3.+T*.7)),e);
   float an=mix(x*.62+1.1*sin(x*.41)+S*.5,20.42+(q.x-.5)*4.*PI+1.2*sin(T*.15),e);
-  float ka=max(e*2.*PI,.001),rr=2.*w/ka,al=rr*sin(g*ka),no=2.*rr*pow(sin(g*ka*.5),2.)-w/PI*e;
+  float ka=max(e*2.*PI,.001),rr=2.*w/ka,al=rr*sin(g*ka),sk=sin(g*ka*.5),no=2.*rr*sk*sk-w/PI*e;
   float y=cos(an)*al-sin(an)*no,z=sin(an)*al+cos(an)*no,h=1.-e;
   y+=h*(.62*sin(x*.74)+.2*sin(x*1.7));
   z+=h*(.75*cos(x*.53)+.16*sin(q.y*9.+x*1.4+T*.3)-1.5*pow(sin(PI*fract(S)),2.));
-  float ro=mix(14.,7.54,e)/th;
-  vec3 c=vec3((ro+y)*sin(fi)+h*.25*g*sin(x),y*cos(fi)-2.*ro*pow(sin(fi*.5),2.)+1.2*e,z);
+  float ro=mix(14.,7.54,e)/th,sf=sin(fi*.5);
+  vec3 c=vec3((ro+y)*sin(fi)+h*.25*g*sin(x),y*cos(fi)-2.*ro*sf*sf+1.2*e,z);
   return VT>.5?vec3(c.y,-c.x,c.z):c;}
 vec4 P(vec2 q){
   vec3 p=percurso(q);float e=fecho(),c=mix(M.y*.6,.25+M.y*.8,e),b=mix(M.x*.5,sin(T*.22)*.7+M.x*1.1-.14,e);p.xz=mat2(cos(b),-sin(b),sin(b),cos(b))*p.xz;p.yz=mat2(cos(c),-sin(c),sin(c),cos(c))*p.yz;
@@ -904,11 +906,11 @@ precision highp float;in float vs,hw;in vec4 col;out vec4 o;void main(){float k=
         TALL=[[0,.36,3.1,1],[.2,-.4,3,.26],[0,-.3,2.8,.26],[0,0,3.2,.13],[0,-.45,3,.4],[0,-.2,3.6,.28],[.25,.2,2.8,.36]];
   const small=matchMedia("(max-width:820px)").matches,U=small?220:320,V=small?96:140;
   let loc={},ok=false,S=0,ms=[0,0],px=[0,0],dpr=Math.min(2,devicePixelRatio||1),slow=0,prevT=0,key="";
-  let clock=6;
+  let clock=6,pinta=0;
   function init(){
     const sh=(t,c)=>{const o=g.createShader(t);g.shaderSource(o,c);g.compileShader(o);return o},p=g.createProgram();
     g.attachShader(p,sh(g.VERTEX_SHADER,VS));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.bindAttribLocation(p,0,"a");g.linkProgram(p);
-    if(!g.getProgramParameter(p,g.LINK_STATUS)){console.warn("escultura:",g.getProgramInfoLog(p));cv.style.display="none";return}
+    if(!g.getProgramParameter(p,g.LINK_STATUS)){if(g.isContextLost()){espera();return}console.warn("escultura:",g.getProgramInfoLog(p));reserva();return}
     g.useProgram(p);["T","S","A","DU","AL","SC","M","R","O","VT"].forEach(n=>loc[n]=g.getUniformLocation(p,n));
     const vt=new Float32Array(U*V*6),ix=new Uint32Array((U-1)*V*6);let k=0,m=0;
     for(let j=0;j<V;j++)for(let i=0;i<U;i++){for(const s of [-1,1]){vt[k++]=i/(U-1);vt[k++]=j/(V-1);vt[k++]=s}
@@ -917,7 +919,50 @@ precision highp float;in float vs,hw;in vec4 col;out vec4 o;void main(){float k=
     g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);
     g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.uniform1f(loc.DU,1/(U-1));ok=true;key="";
   }
-  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ok=false});cv.addEventListener("webglcontextrestored",init);
+  /* sem WebGL 2, ou se a placa de vídeo soltar o desenho e não voltar em 0,6 s, a fita é desenhada em Canvas 2D */
+  let volta=0;
+  function espera(){ok=false;clearTimeout(volta);volta=setTimeout(reserva,600)}
+  function reserva(){
+    if(c2)return;clearTimeout(volta);
+    const n=cv.cloneNode(false);cv.replaceWith(n);cv=n;g=null;c2=cv.getContext("2d");
+    dpr=Math.min(small?1.5:1,devicePixelRatio||1);slow=0;key="";ok=!!c2;
+  }
+  if(g){
+    cv.addEventListener("webglcontextlost",e=>{e.preventDefault();if(!c2)espera()});
+    cv.addEventListener("webglcontextrestored",()=>{if(!c2){clearTimeout(volta);init()}});
+  }
+  /* mesma conta do shader, com menos fios */
+  function fita2d(W,H,as,T,AL,SC,O){
+    const N=small?90:120,L=small?52:76,PI=Math.PI,VT=vert,mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+    const x0=cl((S-4.5)/1.5),e=x0*x0*x0*(x0*(x0*6-15)+10),h=1-e,th=Math.max(e*2*PI,.001),ka=th,ro=mix(14,7.54,e)/th,fr=1.5*Math.sin(PI*(S%1))**2;
+    const c=mix(ms[1]*.6,.25+ms[1]*.8,e),b=mix(ms[0]*.5,Math.sin(T*.22)*.7+ms[0]*1.1-.14,e),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
+    const cols=[];
+    for(let i=0;i<N;i++){
+      const u=i/(N-1),x=(u-.5)*14+S*4.6,fi=(u-.5)*th,t=(u-.5)*2*PI+(VT?PI:PI*.5);
+      const w=mix(.5+1.15*Math.pow(Math.max(0,.5+.5*Math.sin(x*.68+1.2)),1.6),PI*(.5+.13*Math.sin(t*3+T*.7)),e),an=mix(x*.62+1.1*Math.sin(x*.41)+S*.5,20.42+(u-.5)*4*PI+1.2*Math.sin(T*.15),e);
+      cols.push({u,x,rr:2*w/ka,w,ca:Math.cos(an),sa:Math.sin(an),cf:Math.cos(fi),sf:Math.sin(fi),s2:Math.sin(fi*.5)**2,dy:h*(.62*Math.sin(x*.74)+.2*Math.sin(x*1.7)),dz:h*.75*Math.cos(x*.53)-h*fr,sx:h*.25*Math.sin(x),
+        pt:mix(sm(0,.004+.16*h,Math.min(u,1-u)),1,sm(.97,1,e))});
+    }
+    c2.clearRect(0,0,W,H);c2.lineWidth=Math.max(1.15*H/900,1)*1.1;c2.lineJoin="round";
+    for(let j=0;j<L;j++){
+      const v=j/(L-1),q=v-.5,s1=Math.sin(q*ka),s3=Math.sin(q*ka*.5)**2;let last=-1,X=0,Y=0,open=false;
+      for(let i=0;i<N;i++){
+        const o=cols[i],al=o.rr*s1,no=2*o.rr*s3-o.w/PI*e,y=o.ca*al-o.sa*no+o.dy,z=o.sa*al+o.ca*no+o.dz+h*.16*Math.sin(v*9+o.x*1.4+T*.3);
+        let px=(ro+y)*o.sf+o.sx*q,py=y*o.cf-2*ro*o.s2+1.2*e,pz=z;
+        if(VT){const k=px;px=py;py=-k}
+        const x1=cb*px+sb*pz,z1=-sb*px+cb*pz,y1=cc*py+sc*z1,z2=-sc*py+cc*z1;
+        let w=z2+5;w=.5*(w+1.4+Math.sqrt((w-1.4)*(w-1.4)+.3));
+        const sx=((x1*SC/as/w+O[0])*.5+.5)*W,sy=(.5-(y1*SC/w+O[1])*.5)*H;
+        const zz=1-sm(3.6,6.4,w),hh=.5+.5*Math.sin(v*6.28+o.u*6.2832+S*1.5),k=Math.round(zz*hh*6),a=Math.round(mix(.13,.8,zz)*AL*o.pt*20),id=a*8+k;
+        if(id!==last){
+          if(open){c2.lineTo(sx,sy);c2.stroke()}
+          open=a>0;last=id;
+          if(open){const m=k/6;c2.strokeStyle=`rgba(255,${Math.round(255*mix(.176,mix(.62,1,hh),m))},${Math.round(255*mix(.435,mix(.75,1,hh),m))},${Math.min(1,a/20*1.25)})`;c2.beginPath();c2.moveTo(sx,sy)}
+        }else if(open)c2.lineTo(sx,sy);
+      }
+      if(open)c2.stroke();
+    }
+  }
   addEventListener("pointermove",e=>{if(e.pointerType==="mouse")px=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
   /* posição na revista: acompanha toda a descida, também dentro das seções mais altas que a tela */
   function pos(){
@@ -933,19 +978,22 @@ precision highp float;in float vs,hw;in vec4 col;out vec4 o;void main(){float k=
     const cw=cv.clientWidth,ch=cv.clientHeight,W=Math.round(cw*dpr),H=Math.round(ch*dpr);if(!W||!H)return;
     if(reduce){const k=[S.toFixed(3),W,H].join();if(k===key)return;key=k}
     if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    if(c2&&!reduce&&prevT&&t-pinta<30){prevT=t;return}pinta=t;
     /* se o aparelho não acompanha, baixa a resolução uma vez */
     if(prevT&&dpr>1&&!document.hidden){slow=t-prevT>30&&t-prevT<250?slow+1:Math.max(0,slow-1);if(slow>45){dpr=1;slow=0}}prevT=t;
     if(!reduce)for(const i of [0,1])ms[i]+=(px[i]-ms[i])*.06;
     const as=W/H,wide=as>1,K=wide?WIDE:TALL,i=Math.min(5,Math.floor(S)),f=S-i,e=f*f*(3-2*f),c=K[i].map((v,n)=>v+(K[i+1][n]-v)*e);
     {const u=Math.min(1,Math.max(0,(S-4.5)/1.5)),k=u*u*u*(u*(u*6-15)+10),o=[c[0]*.5,c[1]*.4,wide?2.5:3.4],fim=K[6];for(const n of [0,1,2])c[n]=o[n]+(fim[n]-o[n])*k}
     const lift=.22*Math.sin(Math.PI*f)*(as>1?1:.5);
+    if(c2){fita2d(W,H,as,reduce?20:clock,Math.min(1,c[3]+lift),c[2]*Math.min(1,as),c);return}
     g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
     g.uniform1f(loc.T,reduce?20:clock);g.uniform1f(loc.S,S);g.uniform1f(loc.A,as);g.uniform1f(loc.AL,Math.min(1,c[3]+lift));g.uniform1f(loc.SC,c[2]*Math.min(1,as));
     g.uniform1f(loc.VT,vert?1:0);
     g.uniform2f(loc.M,ms[0],ms[1]);g.uniform2f(loc.R,W,H);g.uniform2f(loc.O,c[0],c[1]);
     g.drawElements(g.TRIANGLES,(U-1)*V*6,g.UNSIGNED_INT,0);
   }
-  init();requestAnimationFrame(draw);
+  if(g)init();else reserva();
+  requestAnimationFrame(draw);
 })();
 mkSB(document.scrollingElement,document.body,{axis:()=>vert?"y":"x",ink:"#f1f1ef"});
 
