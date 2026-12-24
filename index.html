@@ -564,7 +564,7 @@ function render(){
   $("mnav").innerHTML=NAVN.map((k,i)=>`<a href="#s${i+1}" data-go="${i+1}" aria-current="${active===i+1}"><span class="m">0${i+1}</span>${esc(L[k])}</a>`).join("");
   $("mbtn").textContent=menuOpen?V.close:V.menu;
   $("cv").innerHTML=`<p>${esc(L.lead)}</p>`;
-  $("s1").innerHTML=`<h2>${esc(L.h1)}</h2><div class="q"><p class="big">${esc(L.about)}</p><div><dl class="kv"><div><dt class="m">${esc(L.f1)}</dt><dd>Recife, Brasil</dd></div><div><dt class="m">${esc(L.f2)}</dt><dd>${esc(L.f2v)}</dd></div><div><dt class="m">${esc(L.f3)}</dt><dd>${esc(L.f3v)}</dd></div><div><dt class="m">${esc(L.f4)}</dt><dd>${esc(L.f4v)}</dd></div></dl><div class="kp"><div><b data-n="3">0</b><span>${esc(L.kp1)}</span></div><div><b data-n="5">0</b><span>${esc(L.kp2)}</span></div><div><b data-n="">0</b><span>${esc(L.kp3)}</span></div></div></div></div>`;
+  $("s1").innerHTML=`<h2>${esc(L.h1)}</h2><div class="q"><p class="big">${esc(L.about)}</p><div><dl class="kv"><div><dt class="m">${esc(L.f1)}</dt><dd>Recife, Brasil</dd></div><div><dt class="m">${esc(L.f2)}</dt><dd>${esc(L.f2v)}</dd></div><div><dt class="m">${esc(L.f3)}</dt><dd>${esc(L.f3v)}</dd></div><div><dt class="m">${esc(L.f4)}</dt><dd>${esc(L.f4v)}</dd></div></dl><div class="kp"><div><b data-n="3">0</b><span>${esc(L.kp1)}</span></div><div><b data-n="5">0</b><span>${esc(L.kp2)}</span></div></div></div></div>`;
   $("s2").innerHTML=`<h2>${esc(L.h2)}</h2><div class="pr"><ul class="pi">${L.projs.map((p,i)=>`<li><button data-pv="${i}" class="${i===st.pv?"on":""}"><span class="m">0${i+1}</span><b>${esc(p.n)}</b></button></li>`).join("")}</ul><div class="pv" id="pv"></div></div>`;
   prev();
   /* trabalhos do mais antigo ao mais novo; a linha acompanha a leitura */
