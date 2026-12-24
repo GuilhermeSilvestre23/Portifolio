@@ -75,7 +75,6 @@ a{color:inherit}
 #rail{display:flex;height:100%;will-change:transform}
 .sp{flex:none;width:100vw;height:100vh;position:relative;padding:92px clamp(20px,5vw,84px) 44px;display:flex;flex-direction:column}
 .sp+.sp{border-left:1px solid var(--ln)}
-.k{color:var(--pk);margin-bottom:14px}
 h2{font-weight:800;font-size:clamp(34px,5.2vw,76px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px;max-width:14em}
 .sp>*{position:relative}
 /* capa */
@@ -84,13 +83,8 @@ h2{font-weight:800;font-size:clamp(34px,5.2vw,76px);line-height:.98;letter-spaci
 #nm .ch{display:inline-block;font-variation-settings:"wght" var(--w,300)}
 #nm .l{display:block;white-space:nowrap}
 #nm .wd{display:inline-block}
-.cv{display:grid;grid-template-columns:1.2fr 1fr auto;gap:28px;align-items:end;margin-top:34px;border-top:2px solid var(--ink);padding-top:18px}
+.cv{display:grid;margin-top:34px;border-top:2px solid var(--ink);padding-top:18px}
 .cv p{margin:0;max-width:34em}
-.cv .st{display:flex;align-items:center;gap:8px}
-.cv .st i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
-.hint{display:flex;align-items:center;gap:10px;color:var(--mute)}
-.hint b{display:inline-block;animation:nd 1.6s ease-in-out infinite}
-@keyframes nd{50%{transform:translateX(8px)}}
 /* quem sou */
 .q{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:start;flex:1}
 .q p.big{font-size:clamp(19px,1.9vw,28px);line-height:1.35;letter-spacing:-.015em;margin:0}
@@ -128,11 +122,8 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;font-weight:600}
 .btn.l{background:none;color:var(--ink);border:1.5px solid var(--ink)}
 /* trajetória */
 .wk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,120px);flex:1}
-.wl{position:sticky;top:92px;align-self:start;display:flex;flex-direction:column;min-height:calc(100vh - 136px)}
-.now{margin:auto 0 .3em;font-weight:200;font-size:clamp(76px,12vw,190px);line-height:.82;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.now span{display:block}
-.now .yr{font:500 clamp(13px,1.1vw,16px)/1 var(--m);letter-spacing:.06em;color:var(--pk);margin:0 0 16px .3em}
-.wi{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.wl{position:sticky;top:92px;align-self:start;}
+.wi{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
 .wi button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:44px;text-align:left;border-bottom:1px solid var(--ln);padding-right:12px;background:rgba(13,13,13,.74);color:var(--mute);font-weight:600;font-size:16px;transition:color .3s,padding .3s}
 .wi button.on{color:var(--ink);padding-left:12px;box-shadow:inset 3px 0 0 var(--pk)}
 .wi button .m{font-weight:400}
@@ -141,11 +132,9 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;font-weight:600}
 .wr::after{background:var(--pk);transform:scaleY(var(--y,0));transform-origin:top}
 .jb{position:relative;padding-bottom:40px;min-height:calc(24vh + var(--n)*4vh);transition:opacity .45s}
 .jb:last-child{padding-bottom:0}
-.jb::before{content:"";position:absolute;z-index:1;top:2px;left:calc(clamp(26px,3vw,46px)*-1 - 6px);width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);transition:background .3s,border-color .3s}
+.jb::before{content:"";position:absolute;z-index:1;top:calc(clamp(28px,3.3vw,50px)*.51 - 7px);left:calc(clamp(26px,3vw,46px)*-1 - 6px);width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);transition:background .3s,border-color .3s}
 .jb.ok::before{background:var(--pk);border-color:var(--pk)}
-.jb .pe{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute)}
-.jb.on .pe b{color:var(--pk)}.jb .pe b{font-weight:500;transition:color .3s}
-.jb h3{margin:14px 0 8px;font-weight:800;font-size:clamp(28px,3.3vw,50px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.jb h3{margin:0 0 8px;font-weight:800;font-size:clamp(28px,3.3vw,50px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
 .jb .em{margin:0;font-weight:600;font-size:18px;letter-spacing:-.01em}
 .jb .em small{font:400 12px var(--m);text-transform:uppercase;color:var(--mute);letter-spacing:.02em;margin-left:10px}
 .jb .tx{margin:18px 0 0;max-width:36em;font-size:17px;line-height:1.5;color:#d6d6d1}
@@ -153,8 +142,7 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;font-weight:600}
 .jb .ex .m{flex:0 0 100%;color:var(--mute)}
 .jb .ex button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid #666;background:var(--bg);font-weight:600;font-size:14px;transition:background .2s,color .2s,border-color .2s}
 @media (hover:hover){.jb .ex button:hover{background:var(--pk);border-color:var(--pk);color:#fff}.wi button:hover{color:var(--ink)}}
-@media (prefers-reduced-motion:no-preference){.now .mn.go{animation:fin .35s cubic-bezier(.2,.8,.2,1) both}.jb:not(.on){opacity:.55}.jb:focus-within{opacity:1}}
-@media (max-height:640px){.now{font-size:clamp(60px,18vh,110px)}}
+@media (prefers-reduced-motion:no-preference){.jb:not(.on){opacity:.55}.jb:focus-within{opacity:1}}
 /* certificados */
 .ct0{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .ct0 p{margin:0 0 6px;max-width:27em;color:#33332f}
@@ -235,16 +223,11 @@ body.v #s3{overflow:clip}
 body.v .wk{display:block}
 body.v .wl{display:contents}
 body.v .wi{display:none}
-body.v .now{position:sticky;top:0;z-index:3;display:flex;align-items:baseline;gap:10px;margin:0 -20px 26px;padding:16px 20px 12px;font-weight:300;font-size:40px;line-height:1;background:linear-gradient(var(--bg) 78%,transparent)}
-body.v .now .yr{margin:0;font-size:14px}
-body.v .now{transition:top .45s cubic-bezier(.2,.8,.2,1)}
-body.v:has(.bar:not(.hid)) .now{top:58px}
-body.v .jb.on .pe b{color:var(--ink)}
 body.v .jb{min-height:0;padding-bottom:58px}
 body.v .jb:last-child{padding-bottom:0}
 body.v .pi button b{font-size:clamp(20px,6vw,26px)}
 body.v .pi button{grid-template-columns:30px 1fr auto}
-@media (prefers-reduced-motion:reduce){#modal .box.cert{animation:none}#pre .nm span{animation:none;transform:none}.hint b{animation:none}}
+@media (prefers-reduced-motion:reduce){#modal .box.cert{animation:none}#pre .nm span{animation:none;transform:none}}
 /* ===== auditoria 21/12 ===== */
 /* 1. barra superior que some ao descer e volta ao subir */
 .bar{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -327,8 +310,6 @@ body.v .sp.ctx{min-height:auto}
 }
 
 /* telas largas */
-.hint b.dn{animation:nd2 1.6s ease-in-out infinite}
-@keyframes nd2{50%{transform:translateY(6px)}}
 body.vd #wrap{height:auto!important}
 body.vd #stage{position:static;height:auto;overflow:visible}
 body.vd #rail{display:block;transform:none!important}
@@ -364,10 +345,8 @@ body:not(.v):not(.vd) .ctx h2{font-size:clamp(30px,7.6vh,62px)}
 body:not(.v):not(.vd) .lk a{padding:10px 0}
 body:not(.v):not(.vd) .giant{width:min(100%,1100px,100vh);margin:6px 0 10px}
 }
-/* lista de projetos: a data desce de linha em vez de passar por cima do nome */
 .pi button,body.v .pi button{display:flex;flex-wrap:wrap;column-gap:10px}
 .pi button>span:first-child{width:30px}
-.pi button>span:last-child{margin-left:auto}
 </style>
 <style>
 /* estudo de caso e currículo */
@@ -437,26 +416,26 @@ body:not(.v):not(.vd) .bar{background:linear-gradient(rgba(13,13,13,.92) 40%,rgb
 {
 const T={
 pt:{n1:"Quem sou",n2:"Projetos",n3:"Trajetória",n4:"Certificados",n5:"Ferramentas",n6:"Contato",tip:"passe o cursor ou toque nas partículas",
-status:"Aberto a estágios e projetos em equipe",role:"Ciência da Computação",
+role:"Ciência da Computação",
 lead:"Estudante de Ciência da Computação na CESAR School, em Recife. Estudo principalmente ciência de dados e inteligência artificial.",
 cta1:"Ver projetos",cvb:"Currículo",cvt:"Currículo em uma página",dl:"Baixar PDF",csl:["O problema","O que eu fiz","Uma decisão","Onde ficou"],cta2:"Entrar em contato",ph:"digite ajuda",cmdL:"Comando do terminal",
-k1:"Quem sou",h1:"Sobre mim",
+h1:"Sobre mim",
 about:"Estudo Ciência da Computação na CESAR School desde 2025. Trabalhei com suporte e análise de negócios no Studio Sorrir e na Pague Bem Brasil e, em 2026, fiz a formação de oficial da reserva no Exército, pelo CPOR/R. Gosto de projetos em equipe que resolvem um problema de alguém, e hoje estudo principalmente ciência de dados e IA.",
 f1:"Base",f2:"Formação",f2v:"Ciência da Computação, CESAR School (2025 a 2028)",f3:"Interesses",f3v:"Ciência de dados e IA",f4:"Idiomas",f4v:"Português e inglês",kp1:"experiências profissionais",kp2:"projetos em equipe",kp3:"certificados",pause:"Pausar",play:"Continuar",
-k2:"Projetos",h2:"O que já construí",h2p:"Cinco projetos feitos em equipe na CESAR School entre 2025 e 2026.",
+h2:"O que já construí",h2p:"Cinco projetos feitos em equipe na CESAR School entre 2025 e 2026.",
 p0:"Primeiro portfólio",p1:"Meu primeiro site, em HTML, CSS e JavaScript. Foi onde comecei na web.",code2:"Ver no GitHub ↗",
 ttn:"toque numa linha: é o que o morador afirma",
 projs:[
-{n:"DemandWise",art:"dw",m:"ago a dez 2026 · projeto em equipe · CESAR School",d:"Aplicação web que automatiza o cálculo de demanda elétrica de edificações com várias unidades consumidoras, seguindo a norma DIS-NOR-053 da Neoenergia Pernambuco. Ela valida os dados, sinaliza pendências antes do envio para análise e gera um relatório em PDF, reduzindo erros e retrabalho dos cálculos manuais.",cs:{prob:"O cálculo de demanda elétrica de um prédio com várias unidades, pela norma DIS-NOR-053, era manual, com erros e retrabalho.",did:"A primeira versão da tela de envio (história US-06). Ela desativa o botão enquanto falta um campo obrigatório e mostra qual é. Escrevi o HTML, o CSS, o JavaScript, a rota em Java e os testes dessa tela.",dec:"A checagem no navegador serve para avisar a pessoa na hora. A validação que vale continua no servidor, então burlar a tela não libera o envio.",res:"A tela continua no projeto, e a equipe a ampliou depois com templates, grupos de apartamentos e relatório em PDF.",shots:[["shots/demandwise-v1.jpg","Minha versão da tela, aberta a partir do código, sem o servidor"],["shots/demandwise-atual.jpg","A tela na versão atual do repositório, com o trabalho da equipe"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repositório ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Protótipo ↗","https://sway-ashen-54282395.figma.site/"],["Apresentação ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
-{n:"Ilha dos Paradoxos",art:"tt",m:"2026 · projeto em equipe · CESAR School",d:"Jogo 2D em C com raylib que une exploração, narrativa e desafios de lógica proposicional. Na ilha, alguns moradores sempre mentem, outros sempre falam a verdade e um alterna entre os dois: o jogador deduz quem mente a partir do que cada um afirma.",cs:{prob:"O jogador precisa descobrir quem mente combinando o que cada morador afirma, com as regras da lógica proposicional.",did:"O caderno de deduções, em que o jogador escolhe duas pistas e um operador para chegar a uma conclusão, e a parte da interface que mostra o topo, o rodapé e os avisos na tela.",dec:"As combinações válidas ficam em uma tabela no código. E e OU aceitam as pistas em qualquer ordem; a implicação só aceita a ordem certa."},t:["C","raylib","lógica proposicional","Makefile"],l:[["Repositório ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
-{n:"MeuJornal",art:"mj",m:"ago a dez 2025 · projeto em equipe · Projetos 2, CESAR School",d:"App de notícias em Django com sequência de leitura diária, diário de aprendizado, interesses e metas e resumo semanal.",cs:{did:"A tela de entrada e cadastro, a página de configurações (usuário, senha, nome de exibição e foto) e o menu lateral.",dec:"Para trocar o nome de usuário, a página pede a senha atual.",shots:[["shots/meujornal.jpg","Tela de entrada, aberta a partir do código, sem o servidor"]]},t:["Python","Django","HTML e CSS","Git"],l:[["Repositório ↗","https://github.com/Natas081/Projetos-2"]]},
-{n:"OnlyFootballFans",art:"off",m:"ago a dez 2025 · projeto em equipe · Fundamentos e Desenvolvimento de Software",d:"Diário digital para torcedores: o usuário registra presença em jogos, avalia partidas, estádios e jogadores e constrói um histórico das suas experiências. Aplicamos na prática modelagem de requisitos, arquitetura em camadas, funcionalidades orientadas ao usuário e versionamento.",t:["Python","Microsoft Azure","engenharia de software"],l:[]},
-{n:"Gaita Hero",art:"wave",m:"fev a jul 2025 · projeto em equipe · TechDesign, CESAR School",d:"Jogo inspirado em Guitar Hero e pensado para pessoas com deficiência motora. No lugar da guitarra, uma gaita com sensores de pressão ligada a um Arduino envia comandos ao computador, e o jogo em Scratch mostra as notas em tempo real e pontua pelo timing dos acertos.",t:["Arduino","sensores de pressão","Scratch","acessibilidade"],l:[["Site do projeto ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
-k3:"Por onde passei",h3:"Onde já trabalhei",
-tl:[["mai a ago 2025","Analista de Suporte e Análise de Negócios · estágio","Studio Sorrir · híbrido","Suporte ao atendimento e análise de negócios da clínica, incluindo serviços financeiros e a automação do chatbot de atendimento."],["ago 2025 a fev 2026","Analista de Suporte · estágio","Pague Bem Brasil · híbrido","Atendimento e suporte a clientes. Recebi da empresa um Certificado de Reconhecimento em dezembro de 2025."],["fev a dez 2026","Aspirante a Oficial","Exército Brasileiro · CPOR/R · presencial","Formação de oficial da reserva com foco em liderança. Concluí o Curso de Formação de Oficiais da Reserva e o Curso de Cavalaria, e recebi Honra ao Mérito.",1]],
-k4:"Certificados",h4:"11 certificados",h4p:"Cursos da Cisco Networking Academy, do Exército, do CESAR e da Pague Bem Brasil. Eles passam sozinhos; arraste para escolher e clique no da frente para ampliar.",certLink:"Ver no LinkedIn ↗",
+{n:"DemandWise",art:"dw",m:"projeto em equipe · CESAR School",d:"Aplicação web que automatiza o cálculo de demanda elétrica de edificações com várias unidades consumidoras, seguindo a norma DIS-NOR-053 da Neoenergia Pernambuco. Ela valida os dados, sinaliza pendências antes do envio para análise e gera um relatório em PDF, reduzindo erros e retrabalho dos cálculos manuais.",cs:{prob:"O cálculo de demanda elétrica de um prédio com várias unidades, pela norma DIS-NOR-053, era manual, com erros e retrabalho.",did:"A primeira versão da tela de envio (história US-06). Ela desativa o botão enquanto falta um campo obrigatório e mostra qual é. Escrevi o HTML, o CSS, o JavaScript, a rota em Java e os testes dessa tela.",dec:"A checagem no navegador serve para avisar a pessoa na hora. A validação que vale continua no servidor, então burlar a tela não libera o envio.",res:"A tela continua no projeto, e a equipe a ampliou depois com templates, grupos de apartamentos e relatório em PDF.",shots:[["shots/demandwise-v1.jpg","Minha versão da tela, aberta a partir do código, sem o servidor"],["shots/demandwise-atual.jpg","A tela na versão atual do repositório, com o trabalho da equipe"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repositório ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Protótipo ↗","https://sway-ashen-54282395.figma.site/"],["Apresentação ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
+{n:"Ilha dos Paradoxos",art:"tt",m:"projeto em equipe · CESAR School",d:"Jogo 2D em C com raylib que une exploração, narrativa e desafios de lógica proposicional. Na ilha, alguns moradores sempre mentem, outros sempre falam a verdade e um alterna entre os dois: o jogador deduz quem mente a partir do que cada um afirma.",cs:{prob:"O jogador precisa descobrir quem mente combinando o que cada morador afirma, com as regras da lógica proposicional.",did:"O caderno de deduções, em que o jogador escolhe duas pistas e um operador para chegar a uma conclusão, e a parte da interface que mostra o topo, o rodapé e os avisos na tela.",dec:"As combinações válidas ficam em uma tabela no código. E e OU aceitam as pistas em qualquer ordem; a implicação só aceita a ordem certa."},t:["C","raylib","lógica proposicional","Makefile"],l:[["Repositório ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
+{n:"MeuJornal",art:"mj",m:"projeto em equipe · Projetos 2, CESAR School",d:"App de notícias em Django com sequência de leitura diária, diário de aprendizado, interesses e metas e resumo semanal.",cs:{did:"A tela de entrada e cadastro, a página de configurações (usuário, senha, nome de exibição e foto) e o menu lateral.",dec:"Para trocar o nome de usuário, a página pede a senha atual.",shots:[["shots/meujornal.jpg","Tela de entrada, aberta a partir do código, sem o servidor"]]},t:["Python","Django","HTML e CSS","Git"],l:[["Repositório ↗","https://github.com/Natas081/Projetos-2"]]},
+{n:"OnlyFootballFans",art:"off",m:"projeto em equipe · Fundamentos e Desenvolvimento de Software",d:"Diário digital para torcedores: o usuário registra presença em jogos, avalia partidas, estádios e jogadores e constrói um histórico das suas experiências. Aplicamos na prática modelagem de requisitos, arquitetura em camadas, funcionalidades orientadas ao usuário e versionamento.",t:["Python","Microsoft Azure","engenharia de software"],l:[]},
+{n:"Gaita Hero",art:"wave",m:"projeto em equipe · TechDesign, CESAR School",d:"Jogo inspirado em Guitar Hero e pensado para pessoas com deficiência motora. No lugar da guitarra, uma gaita com sensores de pressão ligada a um Arduino envia comandos ao computador, e o jogo em Scratch mostra as notas em tempo real e pontua pelo timing dos acertos.",t:["Arduino","sensores de pressão","Scratch","acessibilidade"],l:[["Site do projeto ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
+h3:"Onde já trabalhei",
+tl:[["Analista de Suporte e Análise de Negócios · estágio","Studio Sorrir · híbrido","Suporte ao atendimento e análise de negócios da clínica, incluindo serviços financeiros e a automação do chatbot de atendimento."],["Analista de Suporte · estágio","Pague Bem Brasil · híbrido","Atendimento e suporte a clientes. Recebi da empresa um Certificado de Reconhecimento."],["Aspirante a Oficial","Exército Brasileiro · CPOR/R · presencial","Formação de oficial da reserva com foco em liderança. Concluí o Curso de Formação de Oficiais da Reserva e o Curso de Cavalaria, e recebi Honra ao Mérito.",1]],
+h4:"11 certificados",h4p:"Cursos da Cisco Networking Academy, do Exército, do CESAR e da Pague Bem Brasil. Eles passam sozinhos; arraste para escolher e clique no da frente para ampliar.",certLink:"Ver no LinkedIn ↗",
 certs:[["Cisco Networking Academy",[["Fundamentos da Rede","jun 2026","certs/fundamentos-redes.jpg"],["Exame Técnico em Redes","jul 2026","certs/exame-redes.jpg"],["Networking Devices and Initial Configuration","abr 2026","certs/networking-devices.jpg"],["JavaScript Essentials 1","jun 2025","certs/js-essentials.jpg"],["Python Essentials 1","abr 2025","certs/python-essentials.jpg"]]],["Exército Brasileiro",[["Curso de Formação de Oficiais da Reserva","dez 2026","certs/diploma-cpor.jpg"],["Curso de Cavalaria","dez 2026","certs/curso-cavalaria.jpg"],["Honra ao Mérito","dez 2026","certs/ao-merito.jpg"],["VI Encontro da Rede Nordeste de Estudos Estratégicos e Inovação","jul 2026","certs/encontro-rede-nordeste.jpg"]]],["CESAR",[["CESAR BEAT","mai 2026","certs/cesar-beat.jpg"]]],["Pague Bem Brasil",[["Certificado de Reconhecimento","dez 2025","certs/pague-bem.jpg"]]]],
-k5:"Ferramentas",h5:"Com o que eu trabalho",
+h5:"Com o que eu trabalho",
 tools:[["Linguagens",[["Python","OnlyFootballFans"],["Java","DemandWise"],["JavaScript","web"],["C e C++","Ilha dos Paradoxos"],["HTML e CSS","web"]]],["Back-end e dados",[["Spring Boot","DemandWise"],["Thymeleaf","DemandWise"],["PostgreSQL","DemandWise"],["Microsoft Azure","OnlyFootballFans"],["Excel","Studio Sorrir"],["Django","MeuJornal"]]],["Redes e hardware",[["Redes TCP/IP","Cisco"],["Roteadores e switches","Cisco IOS"],["Arduino","Gaita Hero"],["raylib","Ilha dos Paradoxos"]]],["Fluxo de trabalho",[["Git","versionamento"],["Maven","build em Java"],["Makefile","build em C"],["Scratch","Gaita Hero"]]]],
 h6:"Tem um projeto, um estágio ou uma boa pergunta?",h6p:"Respondo pelo LinkedIn. Também dá para escrever por e-mail.",mail:"E-mail",soon:"em breve",
 foot:"Feito em Recife, com Canvas 2D e sem bibliotecas.",
@@ -472,26 +451,26 @@ formed:w=>`partículas formando "${w}"`,boom:"boom.",gone:s=>`indo para ${s}...`
 chips:["ajuda","forma recife","forma java","projetos","explodir"],
 sec:{quem:"sobre",sobre:"sobre",projetos:"projetos",trabalho:"trajetoria",trajetoria:"trajetoria",certificados:"certificados",ferramentas:"ferramentas",contato:"contato"}},
 en:{n1:"About",n2:"Projects",n3:"Experience",n4:"Certificates",n5:"Tools",n6:"Contact",tip:"move your cursor or tap the particles",
-status:"Open to internships and team projects",role:"Computer Science",
+role:"Computer Science",
 lead:"Computer Science student at CESAR School in Recife. My main study area is data science and artificial intelligence.",
 cta1:"See projects",cvb:"Résumé",cvt:"One-page résumé",dl:"Download PDF",csl:["The problem","What I did","One decision","Where it stands"],cta2:"Get in touch",ph:"type help",cmdL:"Terminal command",
-k1:"About",h1:"About me",
+h1:"About me",
 about:"I have studied Computer Science at CESAR School since 2025. I worked in support and business analysis at Studio Sorrir and Pague Bem Brasil, and in 2026 I completed reserve officer training in the Brazilian Army, at CPOR/R. I like team projects that solve someone's problem, and right now I mostly study data science and AI.",
 f1:"Based in",f2:"Education",f2v:"Computer Science, CESAR School (2025 to 2028)",f3:"Interests",f3v:"Data science and AI",f4:"Languages",f4v:"Portuguese and English",kp1:"work experiences",kp2:"team projects",kp3:"certificates",pause:"Pause",play:"Play",
-k2:"Projects",h2:"What I've built",h2p:"Five team projects built at CESAR School between 2025 and 2026.",
+h2:"What I've built",h2p:"Five team projects built at CESAR School between 2025 and 2026.",
 p0:"First portfolio",p1:"My first website, in HTML, CSS and JavaScript. Where I started on the web.",code2:"See on GitHub ↗",
 ttn:"tap a row: that's what the villager claims",
 projs:[
-{n:"DemandWise",art:"dw",m:"Aug to Dec 2026 · team project · CESAR School",d:"A web app that automates the electrical demand calculation for buildings with multiple consumer units, following the Neoenergia Pernambuco DIS-NOR-053 standard. It validates the input, flags pending issues before submission and generates a PDF report, cutting errors and rework from manual calculations.",cs:{prob:"Calculating the electrical demand of a building with multiple units under the DIS-NOR-053 standard was manual work, with errors and rework.",did:"The first version of the submission screen (user story US-06). It disables the button while a required field is missing and says which one. I wrote the HTML, CSS, JavaScript, the Java route and the tests for this screen.",dec:"The browser check is there to warn the user right away. The validation that counts stays on the server, so bypassing the screen does not get a project through.",res:"The screen is still in the project, and the team later expanded it with templates, apartment groups and a PDF report.",shots:[["shots/demandwise-v1.jpg","My version of the screen, opened from the code, without the server (in Portuguese)"],["shots/demandwise-atual.jpg","The screen in the current repository, with the team's work"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repository ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Prototype ↗","https://sway-ashen-54282395.figma.site/"],["Presentation ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
-{n:"Island of Paradoxes",art:"tt",m:"2026 · team project · CESAR School",d:"A 2D game in C with raylib that combines exploration, narrative and propositional logic puzzles. On the island, some villagers always lie, others always tell the truth and one alternates: the player deduces who is lying from what each one claims.",cs:{prob:"The player has to find out who is lying by combining what each villager claims, using the rules of propositional logic.",did:"The deduction notebook, where the player picks two clues and an operator to reach a conclusion, and the part of the interface that shows the top bar, the bottom bar and the notifications.",dec:"The valid combinations live in a table in the code. AND and OR accept the clues in either order; implication only accepts the right one."},t:["C","raylib","propositional logic","Makefile"],l:[["Repository ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
-{n:"MeuJornal",art:"mj",m:"Aug to Dec 2025 · team project · Projetos 2, CESAR School",d:"A news app in Django with a daily reading streak, a learning diary, interests and goals, and a weekly summary.",cs:{did:"The sign-in and sign-up screen, the settings page (username, password, display name and photo) and the side menu.",dec:"To change the username, the page asks for the current password.",shots:[["shots/meujornal.jpg","Sign-in screen, opened from the code, without the server (in Portuguese)"]]},t:["Python","Django","HTML and CSS","Git"],l:[["Repository ↗","https://github.com/Natas081/Projetos-2"]]},
-{n:"OnlyFootballFans",art:"off",m:"Aug to Dec 2025 · team project · Software Fundamentals and Development",d:"A digital diary for football fans: users log the matches they attend, rate games, stadiums and players, and build a history of their experiences. We put requirements modeling, layered architecture, user-focused features and version control into practice.",t:["Python","Microsoft Azure","software engineering"],l:[]},
-{n:"Gaita Hero",art:"wave",m:"Feb to Jul 2025 · team project · TechDesign, CESAR School",d:"A game inspired by Guitar Hero, designed for people with motor disabilities. Instead of a guitar, a harmonica with pressure sensors wired to an Arduino sends commands to the computer, and the Scratch game shows the notes in real time and scores by timing.",t:["Arduino","pressure sensors","Scratch","accessibility"],l:[["Project site ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
-k3:"Where I've been",h3:"Where I've worked",
-tl:[["May to Aug 2025","Support and Business Analyst · internship","Studio Sorrir · hybrid","Customer support and business analysis for the clinic, including financial services and automation of the customer service chatbot."],["Aug 2025 to Feb 2026","Support Analyst · internship","Pague Bem Brasil · hybrid","Customer service and support. Received a Certificate of Recognition from the company in December 2025."],["Feb to Dec 2026","Aspirant Officer","Brazilian Army · CPOR/R · on-site","Reserve officer training focused on leadership. Completed the Reserve Officer Training Course and the Cavalry Course, and received an Honor of Merit award.",1]],
-k4:"Certificates",h4:"11 certificates",h4p:"Courses from Cisco Networking Academy, the Brazilian Army, CESAR and Pague Bem Brasil. They advance on their own; drag to browse and click the front one to enlarge it.",certLink:"See on LinkedIn ↗",
+{n:"DemandWise",art:"dw",m:"team project · CESAR School",d:"A web app that automates the electrical demand calculation for buildings with multiple consumer units, following the Neoenergia Pernambuco DIS-NOR-053 standard. It validates the input, flags pending issues before submission and generates a PDF report, cutting errors and rework from manual calculations.",cs:{prob:"Calculating the electrical demand of a building with multiple units under the DIS-NOR-053 standard was manual work, with errors and rework.",did:"The first version of the submission screen (user story US-06). It disables the button while a required field is missing and says which one. I wrote the HTML, CSS, JavaScript, the Java route and the tests for this screen.",dec:"The browser check is there to warn the user right away. The validation that counts stays on the server, so bypassing the screen does not get a project through.",res:"The screen is still in the project, and the team later expanded it with templates, apartment groups and a PDF report.",shots:[["shots/demandwise-v1.jpg","My version of the screen, opened from the code, without the server (in Portuguese)"],["shots/demandwise-atual.jpg","The screen in the current repository, with the team's work"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repository ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Prototype ↗","https://sway-ashen-54282395.figma.site/"],["Presentation ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
+{n:"Island of Paradoxes",art:"tt",m:"team project · CESAR School",d:"A 2D game in C with raylib that combines exploration, narrative and propositional logic puzzles. On the island, some villagers always lie, others always tell the truth and one alternates: the player deduces who is lying from what each one claims.",cs:{prob:"The player has to find out who is lying by combining what each villager claims, using the rules of propositional logic.",did:"The deduction notebook, where the player picks two clues and an operator to reach a conclusion, and the part of the interface that shows the top bar, the bottom bar and the notifications.",dec:"The valid combinations live in a table in the code. AND and OR accept the clues in either order; implication only accepts the right one."},t:["C","raylib","propositional logic","Makefile"],l:[["Repository ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
+{n:"MeuJornal",art:"mj",m:"team project · Projetos 2, CESAR School",d:"A news app in Django with a daily reading streak, a learning diary, interests and goals, and a weekly summary.",cs:{did:"The sign-in and sign-up screen, the settings page (username, password, display name and photo) and the side menu.",dec:"To change the username, the page asks for the current password.",shots:[["shots/meujornal.jpg","Sign-in screen, opened from the code, without the server (in Portuguese)"]]},t:["Python","Django","HTML and CSS","Git"],l:[["Repository ↗","https://github.com/Natas081/Projetos-2"]]},
+{n:"OnlyFootballFans",art:"off",m:"team project · Software Fundamentals and Development",d:"A digital diary for football fans: users log the matches they attend, rate games, stadiums and players, and build a history of their experiences. We put requirements modeling, layered architecture, user-focused features and version control into practice.",t:["Python","Microsoft Azure","software engineering"],l:[]},
+{n:"Gaita Hero",art:"wave",m:"team project · TechDesign, CESAR School",d:"A game inspired by Guitar Hero, designed for people with motor disabilities. Instead of a guitar, a harmonica with pressure sensors wired to an Arduino sends commands to the computer, and the Scratch game shows the notes in real time and scores by timing.",t:["Arduino","pressure sensors","Scratch","accessibility"],l:[["Project site ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
+h3:"Where I've worked",
+tl:[["Support and Business Analyst · internship","Studio Sorrir · hybrid","Customer support and business analysis for the clinic, including financial services and automation of the customer service chatbot."],["Support Analyst · internship","Pague Bem Brasil · hybrid","Customer service and support. Received a Certificate of Recognition from the company."],["Aspirant Officer","Brazilian Army · CPOR/R · on-site","Reserve officer training focused on leadership. Completed the Reserve Officer Training Course and the Cavalry Course, and received an Honor of Merit award.",1]],
+h4:"11 certificates",h4p:"Courses from Cisco Networking Academy, the Brazilian Army, CESAR and Pague Bem Brasil. They advance on their own; drag to browse and click the front one to enlarge it.",certLink:"See on LinkedIn ↗",
 certs:[["Cisco Networking Academy",[["Networking Basics (Fundamentos da Rede)","Jun 2026","certs/fundamentos-redes.jpg"],["Networking Technician Exam","Jul 2026","certs/exame-redes.jpg"],["Networking Devices and Initial Configuration","Apr 2026","certs/networking-devices.jpg"],["JavaScript Essentials 1","Jun 2025","certs/js-essentials.jpg"],["Python Essentials 1","Apr 2025","certs/python-essentials.jpg"]]],["Brazilian Army",[["Reserve Officer Training Course","Dec 2026","certs/diploma-cpor.jpg"],["Cavalry Course","Dec 2026","certs/curso-cavalaria.jpg"],["Honor of Merit","Dec 2026","certs/ao-merito.jpg"],["6th Northeast Network Meeting on Strategic Studies and Innovation","Jul 2026","certs/encontro-rede-nordeste.jpg"]]],["CESAR",[["CESAR BEAT","May 2026","certs/cesar-beat.jpg"]]],["Pague Bem Brasil",[["Certificate of Recognition","Dec 2025","certs/pague-bem.jpg"]]]],
-k5:"Tools",h5:"What I work with",
+h5:"What I work with",
 tools:[["Languages",[["Python","OnlyFootballFans"],["Java","DemandWise"],["JavaScript","web"],["C and C++","Island of Paradoxes"],["HTML and CSS","web"]]],["Back end and data",[["Spring Boot","DemandWise"],["Thymeleaf","DemandWise"],["PostgreSQL","DemandWise"],["Microsoft Azure","OnlyFootballFans"],["Excel","Studio Sorrir"],["Django","MeuJornal"]]],["Networking and hardware",[["TCP/IP networking","Cisco"],["Routers and switches","Cisco IOS"],["Arduino","Gaita Hero"],["raylib","Island of Paradoxes"]]],["Workflow",[["Git","version control"],["Maven","Java builds"],["Makefile","C builds"],["Scratch","Gaita Hero"]]]],
 h6:"Have a project, an internship or a good question?",h6p:"I reply on LinkedIn. You can also email me.",mail:"Email",soon:"coming soon",
 foot:"Made in Recife, with Canvas 2D and no libraries.",
@@ -564,8 +543,8 @@ function art(k,L){
 const RG={jobs:[["Studio Sorrir",4,7],["Pague Bem Brasil",7,13,[10]],["Exército Brasileiro",13,23,[5,6,7]]],projs:[[4,1,6],[2,7,11],[3,7,11],[1,13,23],[0,19,23]]};
 
 
-const VB={pt:{skip:"pular",scroll:"role para baixo",mo:["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],now:"Neste mês",jobs:"Trabalho",prj:"Projetos",none:"nenhum neste mês",shuffle:"embaralhar",drag:"arraste os cartões",more:"ver detalhes",big:"Ampliar",prv:"Certificado anterior",nxt:"Próximo certificado",close:"Fechar",menu:"Menu",fcta:"Falar no LinkedIn ↗",ftop:"Voltar ao início ↑",hint:"passe o cursor numa ferramenta ou num projeto",dur:"meses",same:"Projetos no mesmo período",crt:"Certificados desta experiência",crt1:"Certificado desta experiência",doing:"Em andamento"},
-en:{skip:"skip",scroll:"scroll down",mo:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],now:"This month",jobs:"Work",prj:"Projects",none:"none this month",shuffle:"shuffle",drag:"drag the cards",more:"see details",big:"Enlarge",prv:"Previous certificate",nxt:"Next certificate",close:"Close",menu:"Menu",fcta:"Message me on LinkedIn ↗",ftop:"Back to the start ↑",hint:"hover a tool or a project",dur:"months",same:"Projects from the same period",crt:"Certificates from this job",crt1:"Certificate from this job",doing:"Ongoing"}};
+const VB={pt:{skip:"pular",now:"Neste mês",jobs:"Trabalho",prj:"Projetos",none:"nenhum neste mês",shuffle:"embaralhar",drag:"arraste os cartões",more:"ver detalhes",big:"Ampliar",prv:"Certificado anterior",nxt:"Próximo certificado",close:"Fechar",menu:"Menu",fcta:"Falar no LinkedIn ↗",ftop:"Voltar ao início ↑",hint:"passe o cursor numa ferramenta ou num projeto",same:"Projetos no mesmo período",crt:"Certificados desta experiência",crt1:"Certificado desta experiência",doing:"Em andamento"},
+en:{skip:"skip",now:"This month",jobs:"Work",prj:"Projects",none:"none this month",shuffle:"shuffle",drag:"drag the cards",more:"see details",big:"Enlarge",prv:"Previous certificate",nxt:"Next certificate",close:"Close",menu:"Menu",fcta:"Message me on LinkedIn ↗",ftop:"Back to the start ↑",hint:"hover a tool or a project",same:"Projects from the same period",crt:"Certificates from this job",crt1:"Certificate from this job",doing:"Ongoing"}};
 const TM=[[2,3],[0],[],[1],[2],[0],[0],[0],[3],[],[2],[],[],[4],[1],[0],[0],[1],[4]];
 let st={pv:0,cx:null,hot:null};
 const rail=$("rail"),wrap=$("wrap"),spreads=[...document.querySelectorAll(".sp")];
@@ -584,42 +563,38 @@ function render(){
   $("nav").innerHTML=NAVN.map((k,i)=>`<a href="#s${i+1}" data-go="${i+1}" aria-current="${active===i+1}">${esc(L[k])}</a>`).join("");
   $("mnav").innerHTML=NAVN.map((k,i)=>`<a href="#s${i+1}" data-go="${i+1}" aria-current="${active===i+1}"><span class="m">0${i+1}</span>${esc(L[k])}</a>`).join("");
   $("mbtn").textContent=menuOpen?V.close:V.menu;
-  $("cv").innerHTML=`<p>${esc(L.lead)}</p><div><div class="st m"><i></i>${esc(L.status)}</div><button class="btn l cvb" type="button" data-cv="1">${esc(L.cvb)}</button></div><div class="hint m"><b class="dn">↓</b>${esc(V.scroll)}</div>`;
-  $("s1").innerHTML=`<div class="k m">${esc(L.k1)}</div><h2>${esc(L.h1)}</h2><div class="q"><p class="big">${esc(L.about)}</p><div><dl class="kv"><div><dt class="m">${esc(L.f1)}</dt><dd>Recife, Brasil</dd></div><div><dt class="m">${esc(L.f2)}</dt><dd>${esc(L.f2v)}</dd></div><div><dt class="m">${esc(L.f3)}</dt><dd>${esc(L.f3v)}</dd></div><div><dt class="m">${esc(L.f4)}</dt><dd>${esc(L.f4v)}</dd></div></dl><div class="kp"><div><b data-n="3">0</b><span>${esc(L.kp1)}</span></div><div><b data-n="5">0</b><span>${esc(L.kp2)}</span></div><div><b data-n="11">0</b><span>${esc(L.kp3)}</span></div></div></div></div>`;
-  $("s2").innerHTML=`<div class="k m">${esc(L.k2)}</div><h2>${esc(L.h2)}</h2><div class="pr"><ul class="pi">${L.projs.map((p,i)=>`<li><button data-pv="${i}" class="${i===st.pv?"on":""}"><span class="m">0${i+1}</span><b>${esc(p.n)}</b><span class="m">${esc(p.m.split(" · ")[0])}</span></button></li>`).join("")}</ul><div class="pv" id="pv"></div></div>`;
+  $("cv").innerHTML=`<p>${esc(L.lead)}</p>`;
+  $("s1").innerHTML=`<h2>${esc(L.h1)}</h2><div class="q"><p class="big">${esc(L.about)}</p><div><dl class="kv"><div><dt class="m">${esc(L.f1)}</dt><dd>Recife, Brasil</dd></div><div><dt class="m">${esc(L.f2)}</dt><dd>${esc(L.f2v)}</dd></div><div><dt class="m">${esc(L.f3)}</dt><dd>${esc(L.f3v)}</dd></div><div><dt class="m">${esc(L.f4)}</dt><dd>${esc(L.f4v)}</dd></div></dl><div class="kp"><div><b data-n="3">0</b><span>${esc(L.kp1)}</span></div><div><b data-n="5">0</b><span>${esc(L.kp2)}</span></div><div><b data-n="11">0</b><span>${esc(L.kp3)}</span></div></div></div></div>`;
+  $("s2").innerHTML=`<h2>${esc(L.h2)}</h2><div class="pr"><ul class="pi">${L.projs.map((p,i)=>`<li><button data-pv="${i}" class="${i===st.pv?"on":""}"><span class="m">0${i+1}</span><b>${esc(p.n)}</b></button></li>`).join("")}</ul><div class="pv" id="pv"></div></div>`;
   prev();
-  /* trabalhos do mais antigo ao mais novo; o mês à esquerda acompanha a leitura */
+  /* trabalhos do mais antigo ao mais novo; a linha acompanha a leitura */
   const cl0=L.certs.flatMap(c=>c[1].map(x=>x[0]));
-  $("s3").innerHTML=`<div class="wk"><div class="wl"><div><div class="k m">${esc(L.k3)}</div><h2>${esc(L.h3)}</h2></div>
-   <div class="now" id="now" aria-hidden="true"><span class="yr"></span><span class="mn"></span></div>
-   <ul class="wi">${L.tl.map((j,i)=>`<li><button type="button" data-job="${i}">${esc(j[2].split(" · ")[0])}<span class="m">${esc(j[0])}</span></button></li>`).join("")}</ul></div>
-   <ol class="wr" id="wr">${L.tl.map((j,i)=>{const g=RG.jobs[i],n=g[2]-g[1]+1,[em,...lo]=j[2].split(" · "),pj=RG.projs.filter(p=>Math.min(p[2],g[2])-Math.max(p[1],g[1])>0),ce=g[3]||[];
-    return `<li class="jb" id="jb${i}" style="--n:${n}"><div class="pe m"><b>${esc(j[0])}</b><span>${n} ${esc(V.dur)}</span></div><h3>${esc(j[1].split(" · ")[0])}</h3><p class="em">${esc(em)}<small>${esc([...lo,...j[1].split(" · ").slice(1)].join(" · "))}</small></p><p class="tx">${esc(j[3])}</p>${ce.length?`<div class="ex"><span class="m">${esc(ce.length>1?V.crt:V.crt1)}</span>${ce.map(c=>`<button type="button" data-crt="${c}">${esc(cl0[c])}</button>`).join("")}</div>`:""}<div class="ex"><span class="m">${esc(V.same)}</span>${pj.map(p=>`<button type="button" data-open="${p[0]}">${esc(L.projs[p[0]].n)}</button>`).join("")}</div></li>`}).join("")}</ol></div>`;
+  $("s3").innerHTML=`<div class="wk"><div class="wl"><div><h2>${esc(L.h3)}</h2></div>
+   <ul class="wi">${L.tl.map((j,i)=>`<li><button type="button" data-job="${i}">${esc(j[1].split(" · ")[0])}</button></li>`).join("")}</ul></div>
+   <ol class="wr" id="wr">${L.tl.map((j,i)=>{const g=RG.jobs[i],n=g[2]-g[1]+1,[em,...lo]=j[1].split(" · "),pj=RG.projs.filter(p=>Math.min(p[2],g[2])-Math.max(p[1],g[1])>0),ce=g[3]||[];
+    return `<li class="jb" id="jb${i}" style="--n:${n}"><h3>${esc(j[0].split(" · ")[0])}</h3><p class="em">${esc(em)}<small>${esc([...lo,...j[0].split(" · ").slice(1)].join(" · "))}</small></p><p class="tx">${esc(j[2])}</p>${ce.length?`<div class="ex"><span class="m">${esc(ce.length>1?V.crt:V.crt1)}</span>${ce.map(c=>`<button type="button" data-crt="${c}">${esc(cl0[c])}</button>`).join("")}</div>`:""}<div class="ex"><span class="m">${esc(V.same)}</span>${pj.map(p=>`<button type="button" data-open="${p[0]}">${esc(L.projs[p[0]].n)}</button>`).join("")}</div></li>`}).join("")}</ol></div>`;
   nowKey="";
   const cs=L.certs.flatMap(([g,items])=>items.map(([n,x,img])=>({g,n,x,img})));
   let ci=0;
-  $("s4").innerHTML=`<div class="k m">${esc(L.k4)}</div><div class="ct0"><h2 style="margin:0">${esc(L.h4)}</h2><p>${esc(L.h4p)}</p></div>
+  $("s4").innerHTML=`<div class="ct0"><h2 style="margin:0">${esc(L.h4)}</h2><p>${esc(L.h4p)}</p></div>
    <div id="cs" aria-hidden="true">${cs.map((c,i)=>`<div class="cc" data-i="${i}"><img src="${esc(c.img)}" alt="" draggable="false"></div>`).join("")}</div>
    <div class="cap"><div><div class="m" id="cg"></div><h3 id="ch"></h3></div><div class="bt"><button class="sh ar" type="button" data-st="-1" aria-label="${esc(V.prv)}">←</button><span class="m" id="cq"></span><button class="sh ar" type="button" data-st="1" aria-label="${esc(V.nxt)}">→</button><button class="sh" type="button" id="big">${esc(V.big)}</button><button class="sh" id="play" type="button"></button></div></div>
    <div class="cx" id="cx">${L.certs.map(([g,items])=>`<div><h4>${esc(g)}<span>${items.length}</span></h4><ul>${items.map(x=>`<li><button type="button" data-ci="${ci++}">${esc(x[0])}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
   vt.on=-1;
   playLabel();
-  $("s5").innerHTML=`<div class="k m">${esc(L.k5)}</div><h2>${esc(L.h5)}</h2><p class="fh">${esc(matchMedia("(hover:none)").matches?(lang==="en"?"tap a tool or a project":"toque numa ferramenta ou num projeto"):V.hint)}</p><div class="fm" id="fm"><div>${L.tools.map(([g,items],gi)=>`<div class="fg"><h3>${esc(g)}</h3><ul>${items.map(([n],ii)=>{const k=L.tools.slice(0,gi).reduce((a,x)=>a+x[1].length,0)+ii;return `<li><button class="tl2" data-t="${k}">${esc(n)}</button></li>`}).join("")}</ul></div>`).join("")}</div><div class="fp">${L.projs.map((p,i)=>`<button data-fp="${i}"><b>${esc(p.n)}</b><span class="m" style="color:inherit;opacity:.7">${esc(p.t.slice(0,3).join(" · "))}</span></button>`).join("")}</div></div>`;
-  $("s6").innerHTML=`<div><div class="k m">${esc(L.n6)}</div><h2>${esc(L.h6)}</h2><div class="ctar"><a class="btn" href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener">${esc(V.fcta)}</a><button class="btn l" type="button" data-cv="1">${esc(L.cvb)}</button><a class="btn l" href="#s0" data-go="0">${esc(V.ftop)}</a></div></div><div class="lk"><a href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener"><span>LinkedIn<small>/in/guilhermsilvestre</small></span><span>↗</span></a><a href="https://github.com/GuilhermeSilvestre23" target="_blank" rel="noopener"><span>GitHub<small>@GuilhermeSilvestre23</small></span><span>↗</span></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=lgsilvestre23@gmail.com" target="_blank" rel="noopener"><span>${esc(L.mail)}<small>lgsilvestre23@gmail.com</small></span><span>↗</span></a></div><div class="fbot"><img class="giant" src="logo-clara.png" alt="" width="1600" height="174"><footer class="ft"><span>Recife, Brasil</span><span>© 2026 Guilherme Silvestre</span></footer></div>`;
+  $("s5").innerHTML=`<h2>${esc(L.h5)}</h2><p class="fh">${esc(matchMedia("(hover:none)").matches?(lang==="en"?"tap a tool or a project":"toque numa ferramenta ou num projeto"):V.hint)}</p><div class="fm" id="fm"><div>${L.tools.map(([g,items],gi)=>`<div class="fg"><h3>${esc(g)}</h3><ul>${items.map(([n],ii)=>{const k=L.tools.slice(0,gi).reduce((a,x)=>a+x[1].length,0)+ii;return `<li><button class="tl2" data-t="${k}">${esc(n)}</button></li>`}).join("")}</ul></div>`).join("")}</div><div class="fp">${L.projs.map((p,i)=>`<button data-fp="${i}"><b>${esc(p.n)}</b><span class="m" style="color:inherit;opacity:.7">${esc(p.t.slice(0,3).join(" · "))}</span></button>`).join("")}</div></div>`;
+  $("s6").innerHTML=`<div><h2>${esc(L.h6)}</h2><div class="ctar"><a class="btn" href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener">${esc(V.fcta)}</a><button class="btn l" type="button" data-cv="1">${esc(L.cvb)}</button><a class="btn l" href="#s0" data-go="0">${esc(V.ftop)}</a></div></div><div class="lk"><a href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener"><span>LinkedIn<small>/in/guilhermsilvestre</small></span><span>↗</span></a><a href="https://github.com/GuilhermeSilvestre23" target="_blank" rel="noopener"><span>GitHub<small>@GuilhermeSilvestre23</small></span><span>↗</span></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=lgsilvestre23@gmail.com" target="_blank" rel="noopener"><span>${esc(L.mail)}<small>lgsilvestre23@gmail.com</small></span><span>↗</span></a></div><div class="fbot"><img class="giant" src="logo-clara.png" alt="" width="1600" height="174"><footer class="ft"><span>Recife, Brasil</span><span>© 2026 Guilherme Silvestre</span></footer></div>`;
   kpis=false;onScroll();
 }
-/* a linha de leitura desce de 25% a 60% da tela enquanto a seção passa; dela saem o mês e o trabalho em destaque */
-function updMonth(){
+/* a linha de leitura começa a 25% da tela e chega ao fim da lista junto com o fim da seção, sem salto */
+function linha(p,h,g){return h*(.25+.35*p)+g*p*p}
+function updJob(){
   const s=$("s3"),wr=$("wr");if(!wr)return;
-  const h=innerHeight,b=s.getBoundingClientRect(),w=wr.getBoundingClientRect(),J=[...wr.children],V=VB[lang];
-  const p=cl(-b.top/Math.max(1,b.height-h)),line=h*(.25+.35*p)-b.top,off=w.top-b.top,fim=b.height-h*.4;
-  const ks=[[Math.min(h*.25,off),RG.jobs[0][1]],...J.slice(1).map((j,i)=>[off+j.offsetTop,RG.jobs[i+1][1]]),[Math.max(fim,off+J[J.length-1].offsetTop+1),23.99]];
-  let i=0;while(i<J.length-1&&line>=ks[i+1][0])i++;
-  const mm=Math.floor(ks[i][1]+(ks[i+1][1]-ks[i][1])*cl((line-ks[i][0])/(ks[i+1][0]-ks[i][0]))+1e-6);
-  wr.style.setProperty("--y",p>=1?1:cl((line-off)/w.height).toFixed(4));
-  const key=lang+mm+"."+i;if(key===nowKey)return;nowKey=key;
-  const n=$("now"),m=n.querySelector(".mn"),t=V.mo[mm%12];n.querySelector(".yr").textContent=2025+Math.floor(mm/12);
-  if(m.textContent!==t){m.textContent=t;m.classList.remove("go");void m.offsetWidth;m.classList.add("go")}
+  const h=innerHeight,b=s.getBoundingClientRect(),w=wr.getBoundingClientRect(),J=[...wr.children],off=w.top-b.top;
+  const p=cl(-b.top/Math.max(1,b.height-h)),y=linha(p,h,off+w.height-b.height+h*.4)-b.top-off;
+  wr.style.setProperty("--y",cl(y/w.height).toFixed(4));
+  let i=0;while(i<J.length-1&&y>=J[i+1].offsetTop)i++;
+  const key=lang+i;if(key===nowKey)return;nowKey=key;
   J.forEach((j,k)=>{j.classList.toggle("on",k===i);j.classList.toggle("ok",k<=i)});
   s.querySelectorAll(".wi button").forEach((x,k)=>x.classList.toggle("on",k===i));
 }
@@ -746,7 +721,11 @@ document.addEventListener("keydown",e=>{
   if(!$("pre")&&!$("modal").classList.contains("on")&&!vert&&!e.target.closest("input,button,.cc")){if(e.key==="ArrowRight"||e.key==="PageDown")goTo(Math.min(6,active+1));if(e.key==="ArrowLeft"||e.key==="PageUp")goTo(Math.max(0,active-1))}
 });
 /* rolagem em que a linha de leitura chega ao trabalho i */
-function jobY(i){const s=spreads[3],h=innerHeight,y=$("wr").getBoundingClientRect().top-s.getBoundingClientRect().top+$("jb"+i).offsetTop,t=Math.max(1,s.offsetHeight-h);return s.offsetTop+Math.min(t,Math.max(0,(y-h*.25)/(1+.35*h/t))+12)}
+function jobY(i){
+  const s=spreads[3],h=innerHeight,wr=$("wr"),H=s.offsetHeight,off=wr.getBoundingClientRect().top-s.getBoundingClientRect().top,t=Math.max(1,H-h),y=off+$("jb"+i).offsetTop,g=off+wr.offsetHeight-H+h*.4;
+  let a=0,b=1;for(let k=0;k<24;k++){const m=(a+b)/2;if(linha(m,h,g)+m*t<y)a=m;else b=m}
+  return s.offsetTop+Math.min(t,b*t+12);
+}
 function goTo(i,fromLink){
   if(vert){scrollTo({top:i?spreads[i].offsetTop:0,behavior:reduce?"auto":"smooth"})}else scrollTo({top:i*vw,behavior:reduce?"auto":"smooth"});
   if(fromLink){try{history.replaceState(null,"",i?"#s"+i:location.pathname+location.search)}catch(e){}
@@ -783,7 +762,7 @@ addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&e.clientY<64)bar.
 /* rolagem: a página desce, o trilho anda para o lado */
 function onScroll(){
   const y=scrollY;tgt=vert?0:Math.min(maxX,Math.max(0,y));
-  if(vert){const mid=y+innerHeight*.45;let a=0;spreads.forEach((s,i)=>{if(s.offsetTop<=mid)a=i});setActive(a);$("prog").style.width=(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+"%";if(a>=1)countUp();updMonth()}
+  if(vert){const mid=y+innerHeight*.45;let a=0;spreads.forEach((s,i)=>{if(s.offsetTop<=mid)a=i});setActive(a);$("prog").style.width=(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+"%";if(a>=1)countUp();updJob()}
 }
 function setActive(a){if(a===active&&document.querySelector("#nav a"))return;active=a;document.querySelectorAll("#nav a,#mnav a").forEach(b=>b.setAttribute("aria-current",+b.dataset.go===a))}
 addEventListener("scroll",()=>{onScroll();navHide()},{passive:true});
