@@ -95,23 +95,28 @@ dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;font-weight:600}
 .kp div{border-top:2px solid var(--ink);padding-top:10px}
 .kp b{display:block;font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .kp span{color:var(--mute);font-size:14px}
-/* projetos */
-.pr{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;flex:1;min-height:0}
-.pi{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);align-self:start}
-.pi li{border-bottom:1px solid var(--ln)}
-.pi button{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;width:100%;text-align:left;padding:16px 0;gap:10px;transition:padding .3s,color .3s}
-.pi button b{font-weight:800;font-size:clamp(26px,3.6vw,54px);letter-spacing:-.04em;line-height:1}
-.pi button .m{color:var(--mute)}
-.pi button:hover,.pi button.on{padding-left:14px;color:var(--pk)}
-.pv{background:var(--ink);color:#f1f1ef;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;align-self:stretch;max-height:calc(100vh - 220px)}
-.pv .ab{background:#15161a;border-radius:10px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
-.pv .ab svg{width:100%;height:100%}
-.pv .ab{position:relative}.pv .ab img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
-.pv .m{color:#a5a5a0}
-.pv p{margin:0;font-size:15px;line-height:1.45;color:#e2e2de;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.pv .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.pv .tags li{font:12px var(--m);border:1px solid #555;border-radius:99px;padding:2px 10px}
-.pv .more{align-self:flex-start;color:var(--pk);font-family:var(--m);font-size:12px;text-transform:uppercase;min-height:36px}
+/* projetos: um por linha, com as ferramentas em destaque ao lado da tela */
+.pj{list-style:none;margin:14px 0 0;padding:0}
+.pj>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:start;border-top:2px solid var(--ink);padding:34px 0 72px}
+.pj>li:last-child{padding-bottom:0}
+.pj h3{margin:0 0 8px;font-weight:800;font-size:clamp(32px,3.9vw,58px);line-height:1;letter-spacing:-.045em}
+.pj .us{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0;padding:0}
+.pj .us li{padding:7px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.pj .ds{width:fit-content;margin:0;background:rgba(13,13,13,.6);box-shadow:0 0 14px 10px rgba(13,13,13,.6);max-width:34em;color:#d6d6d1;line-height:1.5}
+.pj .ac{display:flex;flex-wrap:wrap;margin-top:20px}
+.pj .tela{display:block;width:100%;border-radius:12px;overflow:hidden;border:1px solid #3a3a3a;background:var(--sf);transition:border-color .25s}
+.pj .tela img{display:block;width:100%;height:auto}
+.pj .tela img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pj .mn{display:flex;gap:10px;margin-top:10px}
+.pj .mn button{width:112px;border-radius:7px;overflow:hidden;border:2px solid #3a3a3a;background:var(--sf);transition:border-color .2s}
+.pj .mn img{opacity:.55;transition:opacity .2s}
+.pj .mn button[aria-pressed=true] img{opacity:1}
+.pj .mn button[aria-pressed=true]{border-color:var(--pk)}
+.pj .mn img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media (hover:hover){.pj .tela:hover{border-color:var(--pk)}.pj .mn button:hover img{opacity:1}}
+body.v .pj>li{grid-template-columns:1fr;gap:26px;padding:24px 0 54px}
+body.v .pj .us{margin:18px 0}
+body.v .pj .us li{font-size:16px}
 #modal{position:fixed;inset:0;z-index:150;background:rgba(13,13,13,.7);display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
 #modal .box{background:var(--bg);max-width:720px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:clamp(20px,3vw,38px)}
@@ -179,19 +184,37 @@ body.v .cx button{min-height:46px;padding-top:12px;padding-bottom:12px}
 .sh{border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 20px;font-family:var(--m);font-size:12px;text-transform:uppercase;white-space:nowrap}
 .sh:hover{background:var(--ink);color:var(--bg)}
 /* ferramentas */
-.fm{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;flex:1;min-height:0}
-.fg h3{font:12px var(--m);text-transform:uppercase;color:var(--mute);margin:0 0 8px;letter-spacing:.04em}
-.fg{margin-bottom:16px}
-.fg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tl2{border:1.5px solid var(--ink);border-radius:99px;min-height:40px;padding:0 16px;font-weight:600;transition:background .2s,color .2s,opacity .2s}
-.tl2.hl,.tl2:hover{background:var(--pk);border-color:var(--pk);color:#fff}
-.dim .tl2:not(.hl){opacity:.28}
-.fp{display:grid;gap:10px;align-content:start}
-.fp button{text-align:left;border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;display:grid;gap:2px;transition:background .2s,color .2s,opacity .2s}
-.fp button b{font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.1}
-.fp button.hl,.fp button:hover{background:var(--ink);color:var(--bg)}
-.dim2 .fp button:not(.hl){opacity:.3}
-.fh{margin:0 0 14px;color:var(--mute);font-size:14px}
+.tk{margin-top:14px}
+.tk h3{margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink);font:400 12px var(--m);text-transform:uppercase;letter-spacing:.02em}
+.tk ul{list-style:none;margin:0;padding:0}
+.tk li{border-bottom:1px solid var(--ln);transition:opacity .25s}
+.tk b{display:block;transition:color .25s}
+.tk .rf{display:flex;flex-wrap:wrap}
+.tk.dim li:not(.hl){opacity:.28}
+.tk li.hl b{color:var(--pk)}
+/* linguagens: nome grande à esquerda, onde foi usada à direita */
+.tk .lin li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px clamp(20px,4vw,60px);align-items:center;padding:14px 0}
+.tk .lin b{font-weight:800;font-size:clamp(34px,4.3vw,64px);line-height:1.05;letter-spacing:-.045em}
+.tk .lin .rf{gap:8px}
+.tk .lin button{min-height:40px;padding:6px 16px;border-radius:99px;border:1.5px solid #666;background:var(--bg);font-weight:600;font-size:14px;text-align:left;transition:background .2s,color .2s,border-color .2s}
+.tk button small{font:400 12px var(--m);color:var(--mute);margin-right:8px;transition:color .2s}
+/* demais grupos em colunas */
+.tk .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(20px,3vw,44px);margin-top:48px}
+.tk .gr li{padding:12px 0 8px}
+.tk .gr{background:rgba(13,13,13,.8);box-shadow:0 0 24px 24px rgba(13,13,13,.8)}
+.tk .gr b{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.tk .gr .rf{column-gap:16px}
+.tk .gr button{min-height:32px;padding:4px 0;font-size:14px;line-height:1.35;text-align:left;color:#c4c4be;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px;transition:color .2s}
+.tk .gr button small{display:block;width:max-content;margin:0;text-decoration:none}
+@media (hover:hover){.tk .lin button:hover{background:var(--pk);border-color:var(--pk);color:#fff}.tk .lin button:hover small{color:#fff}.tk .gr button:hover{color:var(--pk)}}
+@media (max-width:1100px){.tk .gr{grid-template-columns:1fr 1fr}}
+body.v .tk .lin li{grid-template-columns:1fr;padding:16px 0 18px}
+body.v .tk .gr{grid-template-columns:1fr;margin-top:40px}
+body.v .tk .gr li{display:grid;grid-template-columns:2fr 3fr;gap:14px;align-items:center;padding:4px 0}
+body.v .tk .gr button{min-height:44px}
+/* as letras ganham peso conforme a linguagem sobe na tela, como o nome da capa */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.tk .lin b{animation:peso linear both;animation-timeline:view();animation-range:entry 0% cover 24%}}}
+@keyframes peso{from{font-weight:200}to{font-weight:800}}
 /* contato */
 .ctx{justify-content:space-between}
 .ctx h2{font-size:clamp(40px,7.4vw,124px);max-width:11em;margin-bottom:0}
@@ -210,12 +233,9 @@ body.v .sp+.sp{border-left:0;border-top:1px solid var(--ln)}
 body.v .bar nav{display:none}
 body.v .bar{justify-content:space-between;background:rgba(241,241,239,.88);backdrop-filter:blur(8px)}
 body.v .cover{min-height:100svh}
-body.v .cv,body.v .q,body.v .pr,body.v .fm,body.v .wk,body.v .lk{grid-template-columns:1fr}
+body.v .cv,body.v .q,body.v .wk,body.v .lk{grid-template-columns:1fr}
 body.v .cv{gap:14px}
 body.v #nm{font-size:17vw}body.v #nm .wd{display:block}body.v .sp{overflow:hidden}
-body.v .pv{max-height:none}
-body.v .pv .ab{min-height:220px}
-body.v .pr,body.v .fm{display:grid}
 body.v .ct0{flex-direction:column;align-items:flex-start}
 body.v .ctx{gap:36px}
 /* no celular o mês acompanha a leitura numa faixa fina, presa abaixo da barra */
@@ -225,8 +245,6 @@ body.v .wl{display:contents}
 body.v .wi{display:none}
 body.v .jb{min-height:0;padding-bottom:58px}
 body.v .jb:last-child{padding-bottom:0}
-body.v .pi button b{font-size:clamp(20px,6vw,26px)}
-body.v .pi button{grid-template-columns:30px 1fr auto}
 @media (prefers-reduced-motion:reduce){#modal .box.cert{animation:none}#pre .nm span{animation:none;transform:none}}
 /* ===== auditoria 21/12 ===== */
 /* 1. barra superior que some ao descer e volta ao subir */
@@ -262,13 +280,10 @@ body.v .mnav{display:flex}
 #modal .box{transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #modal.on .box{transform:none}
 @keyframes fin{from{opacity:0;transform:translateY(8px)}}
-.pv>*{animation:fin .4s cubic-bezier(.2,.8,.2,1) both}
-.pv>*:nth-child(2){animation-delay:.03s}.pv>*:nth-child(3){animation-delay:.06s}.pv>*:nth-child(4){animation-delay:.09s}.pv>*:nth-child(5){animation-delay:.12s}
-
 #stage,.bar nav{transition:opacity .2s ease}
 body.swap #stage,body.swap .bar nav{opacity:0}
 /* 8. botões: hover com movimento, cor e sombra; foco visível */
-.btn,.sh,.more,.bar nav a,.lang button,.lg,.mbtn,.fp button,.tl2,.pi button,.lk a{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,border-color .25s,box-shadow .25s,padding .3s,opacity .2s}
+.btn,.sh,.more,.bar nav a,.lang button,.lg,.mbtn,.lk a{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,border-color .25s,box-shadow .25s,padding .3s,opacity .2s}
 @media (hover:hover){
  .btn:hover{transform:translateY(-2px);background:var(--pk);color:#fff;box-shadow:0 12px 24px -12px rgba(255,45,111,.8)}
  .btn.l:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 12px 24px -12px rgba(13,13,13,.6)}
@@ -277,10 +292,9 @@ body.swap #stage,body.swap .bar nav{opacity:0}
  .bar nav a:not([aria-current=true]):hover{background:rgba(13,13,13,.07)}
  .lang button:not([aria-pressed=true]):hover{background:rgba(13,13,13,.08)}
  .lg:hover{color:var(--pk)}
- .fp button:hover,.tl2:hover{transform:translateY(-2px)}
 }
 .btn:focus-visible,.sh:focus-visible,.mbtn:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,45,111,.22)}
-.btn:active,.sh:active,.mbtn:active,.fp button:active,.tl2:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.btn:active,.sh:active,.mbtn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
 #modal .box.cert{max-width:1100px;padding:14px;animation:pop .28s cubic-bezier(.2,.8,.2,1)}
 #modal:has(.cert){background:rgba(8,8,8,.9)}
 .cert img{display:block;width:100%;height:auto;max-height:calc(90vh - 150px);object-fit:contain;background:#fff;border-radius:8px}
@@ -305,10 +319,8 @@ body.swap #stage,body.swap .bar nav{opacity:0}
 body.v .sp.ctx{min-height:auto}
 @media (prefers-reduced-motion:reduce){
  .bar,.mnav,.mnav a,.sbr i,#modal,#modal .box,#stage,.bar nav{transition:none!important}
- .pv>*{animation:none}
- .btn:hover,.sh:hover,.mbtn:hover,.more:hover,.fp button:hover,.tl2:hover,.btn:focus-visible{transform:none}
+ .btn:hover,.sh:hover,.mbtn:hover,.more:hover,.btn:focus-visible{transform:none}
 }
-
 /* telas largas */
 body.vd #wrap{height:auto!important}
 body.vd #stage{position:static;height:auto;overflow:visible}
@@ -316,7 +328,6 @@ body.vd #rail{display:block;transform:none!important}
 body.vd .sp{width:auto;height:auto;min-height:100vh}
 body.vd .sp+.sp{border-left:0;border-top:1px solid var(--ln)}
 body.vd .bar{background:rgba(241,241,239,.9);backdrop-filter:blur(8px)}
-body.vd .pv{max-height:640px;min-height:480px}
 /* trava da rolagem: nada anda ao fundo com abertura, detalhe ou menu por cima */
 html.travado{overflow:hidden;overscroll-behavior:none}
 html.travado .sbr{display:none!important}
@@ -331,22 +342,11 @@ body:not(.v):not(.vd) .q p.big{font-size:clamp(16px,min(1.9vw,3vh),26px)}
 body:not(.v):not(.vd) dl.kv div{padding:7px 0}
 body:not(.v):not(.vd) .kp{margin-top:14px}
 body:not(.v):not(.vd) .kp b{font-size:clamp(36px,8vh,70px)}
-body:not(.v):not(.vd) .pi button{padding-top:10px;padding-bottom:10px}
-body:not(.v):not(.vd) .pv{max-height:calc(100vh - 180px);gap:8px}
 body:not(.v):not(.vd) input[type=range]{height:34px}
-body:not(.v):not(.vd) .fh{margin-bottom:8px}
-body:not(.v):not(.vd) .fg{margin-bottom:8px}
-body:not(.v):not(.vd) .fg h3{margin-bottom:4px}
-body:not(.v):not(.vd) .tl2{min-height:32px;padding:0 13px}
-body:not(.v):not(.vd) .fp{gap:6px}
-body:not(.v):not(.vd) .fp button{padding:7px 14px}
-body:not(.v):not(.vd) .fp button b{font-size:18px}
 body:not(.v):not(.vd) .ctx h2{font-size:clamp(30px,7.6vh,62px)}
 body:not(.v):not(.vd) .lk a{padding:10px 0}
 body:not(.v):not(.vd) .giant{width:min(100%,1100px,100vh);margin:6px 0 10px}
 }
-.pi button,body.v .pi button{display:flex;flex-wrap:wrap;column-gap:10px}
-.pi button>span:first-child{width:30px}
 </style>
 <style>
 /* estudo de caso e currículo */
@@ -367,10 +367,8 @@ body:not(.v):not(.vd) .giant{width:min(100%,1100px,100vh);margin:6px 0 10px}
 #wrap{z-index:1}
 .sp+.sp,.sp+.sp.ctx,body.v .sp+.sp,body.vd .sp+.sp{border-color:transparent}
 #pre .cu{background:var(--bg)}
-.pv{background:var(--sf);border:1px solid var(--ln)}
-.pv .ab{background:#0d0d0d}
 .ct0 p{color:#d6d6d1}
-.tl2,.fp button,.sh,.cvb.btn.l{background:var(--bg)}
+.sh,.cvb.btn.l{background:var(--bg)}
 #modal{background:rgba(0,0,0,.78)}
 #modal .box{background:var(--sf);border:1px solid var(--ln)}
 #modal .btn.l{color:var(--ink)}
@@ -383,10 +381,7 @@ body.v .bar,body.vd .bar{background:rgba(13,13,13,.86)}
  .btn.l:hover,.cvb.btn.l:hover,.sh:hover{background:var(--ink);color:var(--bg)}
  .ctx .btn:hover{color:#0d0d0d}
  .bar nav a:not([aria-current=true]):hover,.lang button:not([aria-pressed=true]):hover{background:rgba(241,241,239,.12)}
- .fp button:hover{background:var(--ink);color:var(--bg)}
- .tl2:hover{background:var(--pk);color:#fff}
 }
-.tl2.hl{background:var(--pk);color:#fff}.fp button.hl{background:var(--ink);color:var(--bg)}
 body:not(.v):not(.vd) .bar{background:linear-gradient(rgba(13,13,13,.92) 40%,rgba(13,13,13,0))}
 @media print{#esc{display:none}}
 </style>
@@ -398,7 +393,7 @@ body:not(.v):not(.vd) .bar{background:linear-gradient(rgba(13,13,13,.92) 40%,rgb
   <div class="cu ct"></div><div class="cu cb"></div>
   <div class="in"><div class="tp"><div class="nm" aria-hidden="true"><span>Guilherme</span><span>Silvestre</span></div><button class="sk m" id="skip">pular</button></div><div class="ct2" id="cnt" aria-label="carregando">0</div></div>
 </div>
-<header class="bar" id="bar"><a class="lg" id="home" href="#s0" data-go="0" aria-label="Início, Guilherme Silvestre"><img src="logo-clara.png" alt="" width="1600" height="174"></a><nav id="nav" aria-label="Seções"></nav><button class="mbtn m" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button><div class="lang" role="group" aria-label="Idioma"><button id="bPT" aria-pressed="true">PT</button><button id="bEN" aria-pressed="false">EN</button></div></header>
+<header class="bar" id="bar"><a class="lg" id="home" href="#s0" data-go="0" aria-label="Início, Guilherme Silvestre"><img src="logo-clara.png" alt="" width="1600" height="134"></a><nav id="nav" aria-label="Seções"></nav><button class="mbtn m" id="mbtn" aria-expanded="false" aria-controls="mnav">Menu</button><div class="lang" role="group" aria-label="Idioma"><button id="bPT" aria-pressed="true">PT</button><button id="bEN" aria-pressed="false">EN</button></div></header>
 <nav class="mnav" id="mnav" aria-label="Seções"></nav>
 <canvas id="esc" aria-hidden="true"></canvas>
 <div id="wrap"><div id="stage"><div id="rail">
@@ -424,19 +419,19 @@ about:"Estudo Ciência da Computação na CESAR School desde 2025. Trabalhei com
 f1:"Base",f2:"Formação",f2v:"Ciência da Computação, CESAR School (2025 a 2028)",f3:"Interesses",f3v:"Ciência de dados e IA",f4:"Idiomas",f4v:"Português e inglês",kp1:"experiências profissionais",kp2:"projetos em equipe",kp3:"certificados",pause:"Pausar",play:"Continuar",
 h2:"O que já construí",h2p:"Cinco projetos feitos em equipe na CESAR School entre 2025 e 2026.",
 p0:"Primeiro portfólio",p1:"Meu primeiro site, em HTML, CSS e JavaScript. Foi onde comecei na web.",code2:"Ver no GitHub ↗",
-ttn:"toque numa linha: é o que o morador afirma",
 projs:[
-{n:"DemandWise",art:"dw",m:"projeto em equipe · CESAR School",d:"Aplicação web que automatiza o cálculo de demanda elétrica de edificações com várias unidades consumidoras, seguindo a norma DIS-NOR-053 da Neoenergia Pernambuco. Ela valida os dados, sinaliza pendências antes do envio para análise e gera um relatório em PDF, reduzindo erros e retrabalho dos cálculos manuais.",cs:{prob:"O cálculo de demanda elétrica de um prédio com várias unidades, pela norma DIS-NOR-053, era manual, com erros e retrabalho.",did:"A primeira versão da tela de envio (história US-06). Ela desativa o botão enquanto falta um campo obrigatório e mostra qual é. Escrevi o HTML, o CSS, o JavaScript, a rota em Java e os testes dessa tela.",dec:"A checagem no navegador serve para avisar a pessoa na hora. A validação que vale continua no servidor, então burlar a tela não libera o envio.",res:"A tela continua no projeto, e a equipe a ampliou depois com templates, grupos de apartamentos e relatório em PDF.",shots:[["shots/demandwise-v1.jpg","Minha versão da tela, aberta a partir do código, sem o servidor"],["shots/demandwise-atual.jpg","A tela na versão atual do repositório, com o trabalho da equipe"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repositório ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Protótipo ↗","https://sway-ashen-54282395.figma.site/"],["Apresentação ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
-{n:"Ilha dos Paradoxos",art:"tt",m:"projeto em equipe · CESAR School",d:"Jogo 2D em C com raylib que une exploração, narrativa e desafios de lógica proposicional. Na ilha, alguns moradores sempre mentem, outros sempre falam a verdade e um alterna entre os dois: o jogador deduz quem mente a partir do que cada um afirma.",cs:{prob:"O jogador precisa descobrir quem mente combinando o que cada morador afirma, com as regras da lógica proposicional.",did:"O caderno de deduções, em que o jogador escolhe duas pistas e um operador para chegar a uma conclusão, e a parte da interface que mostra o topo, o rodapé e os avisos na tela.",dec:"As combinações válidas ficam em uma tabela no código. E e OU aceitam as pistas em qualquer ordem; a implicação só aceita a ordem certa."},t:["C","raylib","lógica proposicional","Makefile"],l:[["Repositório ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
-{n:"MeuJornal",art:"mj",m:"projeto em equipe · Projetos 2, CESAR School",d:"App de notícias em Django com sequência de leitura diária, diário de aprendizado, interesses e metas e resumo semanal.",cs:{did:"A tela de entrada e cadastro, a página de configurações (usuário, senha, nome de exibição e foto) e o menu lateral.",dec:"Para trocar o nome de usuário, a página pede a senha atual.",shots:[["shots/meujornal.jpg","Tela de entrada, aberta a partir do código, sem o servidor"]]},t:["Python","Django","HTML e CSS","Git"],l:[["Repositório ↗","https://github.com/Natas081/Projetos-2"]]},
-{n:"OnlyFootballFans",art:"off",m:"projeto em equipe · Fundamentos e Desenvolvimento de Software",d:"Diário digital para torcedores: o usuário registra presença em jogos, avalia partidas, estádios e jogadores e constrói um histórico das suas experiências. Aplicamos na prática modelagem de requisitos, arquitetura em camadas, funcionalidades orientadas ao usuário e versionamento.",t:["Python","Microsoft Azure","engenharia de software"],l:[]},
-{n:"Gaita Hero",art:"wave",m:"projeto em equipe · TechDesign, CESAR School",d:"Jogo inspirado em Guitar Hero e pensado para pessoas com deficiência motora. No lugar da guitarra, uma gaita com sensores de pressão ligada a um Arduino envia comandos ao computador, e o jogo em Scratch mostra as notas em tempo real e pontua pelo timing dos acertos.",t:["Arduino","sensores de pressão","Scratch","acessibilidade"],l:[["Site do projeto ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
+{n:"DemandWise",d:"Aplicação web que automatiza o cálculo de demanda elétrica de edificações com várias unidades consumidoras, seguindo a norma DIS-NOR-053 da Neoenergia Pernambuco. Ela valida os dados, sinaliza pendências antes do envio para análise e gera um relatório em PDF, reduzindo erros e retrabalho dos cálculos manuais.",cs:{prob:"O cálculo de demanda elétrica de um prédio com várias unidades, pela norma DIS-NOR-053, era manual, com erros e retrabalho.",did:"A primeira versão da tela de envio (história US-06). Ela desativa o botão enquanto falta um campo obrigatório e mostra qual é. Escrevi o HTML, o CSS, o JavaScript, a rota em Java e os testes dessa tela.",dec:"A checagem no navegador serve para avisar a pessoa na hora. A validação que vale continua no servidor, então burlar a tela não libera o envio.",res:"A tela continua no projeto, e a equipe a ampliou depois com templates, grupos de apartamentos e relatório em PDF.",shots:[["shots/demandwise-atual.jpg","A tela na versão atual do repositório, com o trabalho da equipe"],["shots/demandwise-v1.jpg","Minha versão da tela, aberta a partir do código, sem o servidor"]]},t:["Java","Spring Boot","Thymeleaf","JavaScript","HTML e CSS","PostgreSQL","Maven","Git"],l:[["Repositório ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Protótipo ↗","https://sway-ashen-54282395.figma.site/"],["Apresentação ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
+{n:"Ilha dos Paradoxos",d:"Jogo 2D em C com raylib que une exploração, narrativa e desafios de lógica proposicional. Na ilha, alguns moradores sempre mentem, outros sempre falam a verdade e um alterna entre os dois: o jogador deduz quem mente a partir do que cada um afirma.",cs:{prob:"O jogador precisa descobrir quem mente combinando o que cada morador afirma, com as regras da lógica proposicional.",did:"O caderno de deduções, em que o jogador escolhe duas pistas e um operador para chegar a uma conclusão, e a parte da interface que mostra o topo, o rodapé e os avisos na tela.",dec:"As combinações válidas ficam em uma tabela no código. E e OU aceitam as pistas em qualquer ordem; a implicação só aceita a ordem certa.",shots:[["shots/ilha-mapa.jpg","Mapa da vila, com os moradores"],["shots/ilha-desafio.jpg","Desafio de lógica na porta do templo"],["shots/ilha-menu.jpg","Menu inicial"]]},t:["C","raylib","Makefile","Git"],l:[["Repositório ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
+{n:"MeuJornal",d:"App de notícias em Django com sequência de leitura diária, diário de aprendizado, interesses e metas e resumo semanal.",cs:{did:"A tela de entrada e cadastro, a página de configurações (usuário, senha, nome de exibição e foto) e o menu lateral.",dec:"Para trocar o nome de usuário, a página pede a senha atual.",shots:[["shots/meujornal-inicio.jpg","Página inicial, com notícias de exemplo"],["shots/meujornal-config.jpg","Página de configurações, que eu fiz"],["shots/meujornal-rotina.jpg","Metas de leitura da semana, com dados de exemplo"]]},t:["Python","Django","HTML e CSS","Tailwind CSS","Git"],l:[["Repositório ↗","https://github.com/Natas081/Projetos-2"]]},
+{n:"OnlyFootballFans",d:"Diário digital para torcedores: o usuário registra presença em jogos, avalia partidas, estádios e jogadores e constrói um histórico das suas experiências. Aplicamos na prática modelagem de requisitos, arquitetura em camadas, funcionalidades orientadas ao usuário e versionamento.",cs:{did:"Fui um dos engenheiros de QA da equipe.",shots:[["shots/off-inicio.jpg","Página inicial do torcedor"],["shots/off-historico.jpg","Histórico de partidas, com dados de exemplo"],["shots/off-registro.jpg","Registro de uma nova partida"]]},t:["Python","Django","PostgreSQL","Microsoft Azure","Cypress","Git"],l:[["Repositório ↗","https://github.com/raulmaiab/projeto-Only-Football-Fans"]]},
+{n:"Gaita Hero",d:"Jogo inspirado em Guitar Hero e pensado para pessoas com deficiência motora. No lugar da guitarra, uma gaita com sensores de pressão ligada a um Arduino envia comandos ao computador, e o jogo em Scratch mostra as notas em tempo real e pontua pelo timing dos acertos.",cs:{shots:[["shots/gaita-final.jpg","A gaita montada no suporte"],["shots/gaita-sensores.jpg","Ligação dos sensores ao Arduino"],["shots/gaita-esquema.jpg","Esquema elétrico, com cinco sensores BMP180"]]},t:["Arduino","Scratch","Sensores de pressão"],l:[["Site do projeto ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
 h3:"Onde já trabalhei",
 tl:[["Analista de Suporte e Análise de Negócios · estágio","Studio Sorrir · híbrido","Suporte ao atendimento e análise de negócios da clínica, incluindo serviços financeiros e a automação do chatbot de atendimento."],["Analista de Suporte · estágio","Pague Bem Brasil · híbrido","Atendimento e suporte a clientes. Recebi da empresa um Certificado de Reconhecimento."],["Aspirante a Oficial","Exército Brasileiro · CPOR/R · presencial","Formação de oficial da reserva com foco em liderança. Concluí o Curso de Formação de Oficiais da Reserva e o Curso de Cavalaria, e recebi Honra ao Mérito.",1]],
 h4:"Certificados",h4p:"Cursos da Cisco Networking Academy, do Exército, do CESAR e da Pague Bem Brasil. Eles passam sozinhos; arraste para escolher e clique no da frente para ampliar.",certLink:"Ver no LinkedIn ↗",
 certs:[["Cisco Networking Academy",[["Fundamentos da Rede","jun 2026","certs/fundamentos-redes.jpg"],["Exame Técnico em Redes","jul 2026","certs/exame-redes.jpg"],["Networking Devices and Initial Configuration","abr 2026","certs/networking-devices.jpg"],["JavaScript Essentials 1","jun 2025","certs/js-essentials.jpg"],["Python Essentials 1","abr 2025","certs/python-essentials.jpg"]]],["Exército Brasileiro",[["Curso de Formação de Oficiais da Reserva","dez 2026","certs/diploma-cpor.jpg"],["Honra ao Mérito","dez 2026","certs/ao-merito.jpg"],["VI Encontro da Rede Nordeste de Estudos Estratégicos e Inovação","jul 2026","certs/encontro-rede-nordeste.jpg"]]],["CESAR",[["CESAR BEAT","mai 2026","certs/cesar-beat.jpg"]]],["Pague Bem Brasil",[["Certificado de Reconhecimento","dez 2025","certs/pague-bem.jpg"]]]],
 h5:"Com o que eu trabalho",
-tools:[["Linguagens",[["Python","OnlyFootballFans"],["Java","DemandWise"],["JavaScript","web"],["C e C++","Ilha dos Paradoxos"],["HTML e CSS","web"]]],["Back-end e dados",[["Spring Boot","DemandWise"],["Thymeleaf","DemandWise"],["PostgreSQL","DemandWise"],["Microsoft Azure","OnlyFootballFans"],["Excel","Studio Sorrir"],["Django","MeuJornal"]]],["Redes e hardware",[["Redes TCP/IP","Cisco"],["Roteadores e switches","Cisco IOS"],["Arduino","Gaita Hero"],["raylib","Ilha dos Paradoxos"]]],["Fluxo de trabalho",[["Git","versionamento"],["Maven","build em Java"],["Makefile","build em C"],["Scratch","Gaita Hero"]]]],
+h5w:["certificado","trabalho"],
+tools:[["Linguagens",["Python","Java","JavaScript","C e C++","HTML e CSS"]],["Frameworks e bibliotecas",["Spring Boot","Thymeleaf","Django","raylib"]],["Dados e nuvem",["PostgreSQL","Microsoft Azure","Excel"]],["Redes e hardware",["Redes TCP/IP","Roteadores e switches","Arduino"]],["Outras ferramentas",["Git","Maven","Makefile","Scratch"]]],
 h6:"Tem um projeto, um estágio ou uma boa pergunta?",h6p:"Respondo pelo LinkedIn. Também dá para escrever por e-mail.",mail:"E-mail",soon:"em breve",
 foot:"Feito em Recife, com Canvas 2D e sem bibliotecas.",
 hello:"olá",
@@ -459,19 +454,19 @@ about:"I have studied Computer Science at CESAR School since 2025. I worked in s
 f1:"Based in",f2:"Education",f2v:"Computer Science, CESAR School (2025 to 2028)",f3:"Interests",f3v:"Data science and AI",f4:"Languages",f4v:"Portuguese and English",kp1:"work experiences",kp2:"team projects",kp3:"certificates",pause:"Pause",play:"Play",
 h2:"What I've built",h2p:"Five team projects built at CESAR School between 2025 and 2026.",
 p0:"First portfolio",p1:"My first website, in HTML, CSS and JavaScript. Where I started on the web.",code2:"See on GitHub ↗",
-ttn:"tap a row: that's what the villager claims",
 projs:[
-{n:"DemandWise",art:"dw",m:"team project · CESAR School",d:"A web app that automates the electrical demand calculation for buildings with multiple consumer units, following the Neoenergia Pernambuco DIS-NOR-053 standard. It validates the input, flags pending issues before submission and generates a PDF report, cutting errors and rework from manual calculations.",cs:{prob:"Calculating the electrical demand of a building with multiple units under the DIS-NOR-053 standard was manual work, with errors and rework.",did:"The first version of the submission screen (user story US-06). It disables the button while a required field is missing and says which one. I wrote the HTML, CSS, JavaScript, the Java route and the tests for this screen.",dec:"The browser check is there to warn the user right away. The validation that counts stays on the server, so bypassing the screen does not get a project through.",res:"The screen is still in the project, and the team later expanded it with templates, apartment groups and a PDF report.",shots:[["shots/demandwise-v1.jpg","My version of the screen, opened from the code, without the server (in Portuguese)"],["shots/demandwise-atual.jpg","The screen in the current repository, with the team's work"]]},t:["Java","Spring Boot","Thymeleaf","PostgreSQL","Maven","Git"],l:[["Repository ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Prototype ↗","https://sway-ashen-54282395.figma.site/"],["Presentation ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
-{n:"Island of Paradoxes",art:"tt",m:"team project · CESAR School",d:"A 2D game in C with raylib that combines exploration, narrative and propositional logic puzzles. On the island, some villagers always lie, others always tell the truth and one alternates: the player deduces who is lying from what each one claims.",cs:{prob:"The player has to find out who is lying by combining what each villager claims, using the rules of propositional logic.",did:"The deduction notebook, where the player picks two clues and an operator to reach a conclusion, and the part of the interface that shows the top bar, the bottom bar and the notifications.",dec:"The valid combinations live in a table in the code. AND and OR accept the clues in either order; implication only accepts the right one."},t:["C","raylib","propositional logic","Makefile"],l:[["Repository ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
-{n:"MeuJornal",art:"mj",m:"team project · Projetos 2, CESAR School",d:"A news app in Django with a daily reading streak, a learning diary, interests and goals, and a weekly summary.",cs:{did:"The sign-in and sign-up screen, the settings page (username, password, display name and photo) and the side menu.",dec:"To change the username, the page asks for the current password.",shots:[["shots/meujornal.jpg","Sign-in screen, opened from the code, without the server (in Portuguese)"]]},t:["Python","Django","HTML and CSS","Git"],l:[["Repository ↗","https://github.com/Natas081/Projetos-2"]]},
-{n:"OnlyFootballFans",art:"off",m:"team project · Software Fundamentals and Development",d:"A digital diary for football fans: users log the matches they attend, rate games, stadiums and players, and build a history of their experiences. We put requirements modeling, layered architecture, user-focused features and version control into practice.",t:["Python","Microsoft Azure","software engineering"],l:[]},
-{n:"Gaita Hero",art:"wave",m:"team project · TechDesign, CESAR School",d:"A game inspired by Guitar Hero, designed for people with motor disabilities. Instead of a guitar, a harmonica with pressure sensors wired to an Arduino sends commands to the computer, and the Scratch game shows the notes in real time and scores by timing.",t:["Arduino","pressure sensors","Scratch","accessibility"],l:[["Project site ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
+{n:"DemandWise",d:"A web app that automates the electrical demand calculation for buildings with multiple consumer units, following the Neoenergia Pernambuco DIS-NOR-053 standard. It validates the input, flags pending issues before submission and generates a PDF report, cutting errors and rework from manual calculations.",cs:{prob:"Calculating the electrical demand of a building with multiple units under the DIS-NOR-053 standard was manual work, with errors and rework.",did:"The first version of the submission screen (user story US-06). It disables the button while a required field is missing and says which one. I wrote the HTML, CSS, JavaScript, the Java route and the tests for this screen.",dec:"The browser check is there to warn the user right away. The validation that counts stays on the server, so bypassing the screen does not get a project through.",res:"The screen is still in the project, and the team later expanded it with templates, apartment groups and a PDF report.",shots:[["shots/demandwise-atual.jpg","The screen in the current repository, with the team's work"],["shots/demandwise-v1.jpg","My version of the screen, opened from the code, without the server (in Portuguese)"]]},t:["Java","Spring Boot","Thymeleaf","JavaScript","HTML and CSS","PostgreSQL","Maven","Git"],l:[["Repository ↗","https://github.com/rafaeIviana/demandwise-projetos3"],["Prototype ↗","https://sway-ashen-54282395.figma.site/"],["Presentation ↗","https://www.youtube.com/watch?v=3h46SziuQUU"]]},
+{n:"Island of Paradoxes",d:"A 2D game in C with raylib that combines exploration, narrative and propositional logic puzzles. On the island, some villagers always lie, others always tell the truth and one alternates: the player deduces who is lying from what each one claims.",cs:{prob:"The player has to find out who is lying by combining what each villager claims, using the rules of propositional logic.",did:"The deduction notebook, where the player picks two clues and an operator to reach a conclusion, and the part of the interface that shows the top bar, the bottom bar and the notifications.",dec:"The valid combinations live in a table in the code. AND and OR accept the clues in either order; implication only accepts the right one.",shots:[["shots/ilha-mapa.jpg","Village map, with the villagers (in Portuguese)"],["shots/ilha-desafio.jpg","Logic challenge at the temple door (in Portuguese)"],["shots/ilha-menu.jpg","Start menu (in Portuguese)"]]},t:["C","raylib","Makefile","Git"],l:[["Repository ↗","https://github.com/rqfaelviana/ilha-dos-paradoxos1"]]},
+{n:"MeuJornal",d:"A news app in Django with a daily reading streak, a learning diary, interests and goals, and a weekly summary.",cs:{did:"The sign-in and sign-up screen, the settings page (username, password, display name and photo) and the side menu.",dec:"To change the username, the page asks for the current password.",shots:[["shots/meujornal-inicio.jpg","Home page, with sample news (in Portuguese)"],["shots/meujornal-config.jpg","Settings page, which I built (in Portuguese)"],["shots/meujornal-rotina.jpg","Weekly reading goals, with sample data (in Portuguese)"]]},t:["Python","Django","HTML and CSS","Tailwind CSS","Git"],l:[["Repository ↗","https://github.com/Natas081/Projetos-2"]]},
+{n:"OnlyFootballFans",d:"A digital diary for football fans: users log the matches they attend, rate games, stadiums and players, and build a history of their experiences. We put requirements modeling, layered architecture, user-focused features and version control into practice.",cs:{did:"I was one of the team's QA engineers.",shots:[["shots/off-inicio.jpg","Fan home page (in Portuguese)"],["shots/off-historico.jpg","Match history, with sample data (in Portuguese)"],["shots/off-registro.jpg","Logging a new match (in Portuguese)"]]},t:["Python","Django","PostgreSQL","Microsoft Azure","Cypress","Git"],l:[["Repository ↗","https://github.com/raulmaiab/projeto-Only-Football-Fans"]]},
+{n:"Gaita Hero",d:"A game inspired by Guitar Hero, designed for people with motor disabilities. Instead of a guitar, a harmonica with pressure sensors wired to an Arduino sends commands to the computer, and the Scratch game shows the notes in real time and scores by timing.",cs:{shots:[["shots/gaita-final.jpg","The finished harmonica on its stand"],["shots/gaita-sensores.jpg","Wiring the sensors to the Arduino"],["shots/gaita-esquema.jpg","Circuit diagram, with five BMP180 sensors"]]},t:["Arduino","Scratch","Pressure sensors"],l:[["Project site ↗","https://sites.google.com/cesar.school/g3-acessibilidade-motora/in%C3%ADcio"]]}],
 h3:"Where I've worked",
 tl:[["Support and Business Analyst · internship","Studio Sorrir · hybrid","Customer support and business analysis for the clinic, including financial services and automation of the customer service chatbot."],["Support Analyst · internship","Pague Bem Brasil · hybrid","Customer service and support. Received a Certificate of Recognition from the company."],["Aspirant Officer","Brazilian Army · CPOR/R · on-site","Reserve officer training focused on leadership. Completed the Reserve Officer Training Course and the Cavalry Course, and received an Honor of Merit award.",1]],
 h4:"Certificates",h4p:"Courses from Cisco Networking Academy, the Brazilian Army, CESAR and Pague Bem Brasil. They advance on their own; drag to browse and click the front one to enlarge it.",certLink:"See on LinkedIn ↗",
 certs:[["Cisco Networking Academy",[["Networking Basics (Fundamentos da Rede)","Jun 2026","certs/fundamentos-redes.jpg"],["Networking Technician Exam","Jul 2026","certs/exame-redes.jpg"],["Networking Devices and Initial Configuration","Apr 2026","certs/networking-devices.jpg"],["JavaScript Essentials 1","Jun 2025","certs/js-essentials.jpg"],["Python Essentials 1","Apr 2025","certs/python-essentials.jpg"]]],["Brazilian Army",[["Reserve Officer Training Course","Dec 2026","certs/diploma-cpor.jpg"],["Honor of Merit","Dec 2026","certs/ao-merito.jpg"],["6th Northeast Network Meeting on Strategic Studies and Innovation","Jul 2026","certs/encontro-rede-nordeste.jpg"]]],["CESAR",[["CESAR BEAT","May 2026","certs/cesar-beat.jpg"]]],["Pague Bem Brasil",[["Certificate of Recognition","Dec 2025","certs/pague-bem.jpg"]]]],
 h5:"What I work with",
-tools:[["Languages",[["Python","OnlyFootballFans"],["Java","DemandWise"],["JavaScript","web"],["C and C++","Island of Paradoxes"],["HTML and CSS","web"]]],["Back end and data",[["Spring Boot","DemandWise"],["Thymeleaf","DemandWise"],["PostgreSQL","DemandWise"],["Microsoft Azure","OnlyFootballFans"],["Excel","Studio Sorrir"],["Django","MeuJornal"]]],["Networking and hardware",[["TCP/IP networking","Cisco"],["Routers and switches","Cisco IOS"],["Arduino","Gaita Hero"],["raylib","Island of Paradoxes"]]],["Workflow",[["Git","version control"],["Maven","Java builds"],["Makefile","C builds"],["Scratch","Gaita Hero"]]]],
+h5w:["certificate","job"],
+tools:[["Languages",["Python","Java","JavaScript","C and C++","HTML and CSS"]],["Frameworks and libraries",["Spring Boot","Thymeleaf","Django","raylib"]],["Data and cloud",["PostgreSQL","Microsoft Azure","Excel"]],["Networking and hardware",["TCP/IP networking","Routers and switches","Arduino"]],["Other tools",["Git","Maven","Makefile","Scratch"]]],
 h6:"Have a project, an internship or a good question?",h6p:"I reply on LinkedIn. You can also email me.",mail:"Email",soon:"coming soon",
 foot:"Made in Recife, with Canvas 2D and no libraries.",
 hello:"hello",
@@ -491,52 +486,14 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cl=x=>Math.max(0,Math.min(1,x));
-const AC=(getComputedStyle(document.documentElement).getPropertyValue("--art")||"#ff5a36").trim();
 let lang="pt";
 try{const s=localStorage.getItem("lgs-lang");if(s==="pt"||s==="en")lang=s}catch(e){}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-/* ===== tabela-verdade ===== */
-const rows=[[1,1],[1,0],[0,1],[0,0]];let sel=1;
-function tt(){
-  if(!$("tt"))return;
-  $("tt").tBodies[0].innerHTML=rows.map(([p,q],i)=>{const r=!p||q,V=lang==="pt"?"V":"T";
-    return `<tr class="${i===sel?"on":""}" tabindex="0" data-i="${i}"><td class="${p?"v":"f"}">${p?V:"F"}</td><td class="${q?"v":"f"}">${q?V:"F"}</td><td class="${r?"v":"f"}">${r?V:"F"}</td></tr>`}).join("");
-}
-document.addEventListener("click",e=>{const r=e.target.closest("#tt tr[data-i]");if(r){sel=+r.dataset.i;tt()}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("#tt tr[data-i]");if(r){sel=+r.dataset.i;tt()}}});
 
-/* ===== onda do sopro ===== */
-function wave(){
-  const s=$("wave");if(!s)return;let d="M0 100";
-  for(let x=0;x<=440;x+=4){const env=Math.max(0,Math.sin(x/440*Math.PI*3))**1.4;d+=` L${x} ${(100-Math.sin(x*.18)*env*58).toFixed(1)}`}
-  const notes=[[70,54],[220,40],[370,62]].map(([x,y])=>`<circle cx="${x}" cy="${y-26}" r="9" fill="${AC}"/><line x1="${x+9}" y1="${y-26}" x2="${x+9}" y2="${y-66}" stroke="${AC}" stroke-width="3"/>`).join("");
-  s.innerHTML=`<line x1="0" y1="100" x2="440" y2="100" stroke="#262b33" stroke-width="1"/><path d="${d}" fill="none" stroke="#ecebe6" stroke-width="2.5" stroke-linejoin="round"/>${notes}`;
-}
 
-/* ===== capas dos projetos ===== */
-function art(k,L){
-  if(k==="mj")return `<img class="wave" src="shots/meujornal.jpg" alt="MeuJornal">`;
-  if(k==="wave")return `<svg class="wave" id="wave" viewBox="0 0 440 200" role="img" aria-label="Gaita Hero"></svg>`;
-  if(k==="tt")return `<div><table class="tt" id="tt"><thead><tr><th>P</th><th>Q</th><th>P → Q</th></tr></thead><tbody></tbody></table><div class="ttnote">${esc(L.ttn)}</div></div>`;
-  if(k==="dw"){const u=[62,48,80,55,70,40];
-    return `<svg class="wave" viewBox="0 0 440 220" role="img" aria-label="DemandWise">
-      <rect x="40" y="30" width="170" height="170" rx="6" fill="none" stroke="#ecebe6" stroke-width="2.5"/>
-      ${u.map((v,i)=>`<rect x="58" y="${44+i*25}" width="${v*1.6}" height="13" rx="3" fill="${i===2?AC:"#3a404a"}"/>`).join("")}
-      <path d="M232 115h40" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="4 5"/><path d="M268 108l8 7-8 7" fill="none" stroke="#9aa0a8" stroke-width="2"/>
-      <rect x="290" y="44" width="110" height="142" rx="8" fill="#ecebe6"/>
-      <text x="345" y="80" text-anchor="middle" font-family="Geist Mono, monospace" font-size="18" fill="#0c0e11">PDF</text>
-      <rect x="308" y="98" width="74" height="7" rx="3" fill="#b9bcc2"/><rect x="308" y="114" width="56" height="7" rx="3" fill="#b9bcc2"/>
-      <text x="308" y="160" font-family="Geist, sans-serif" font-weight="700" font-size="22" fill="${AC}">kVA</text>
-      <path d="M150 12l-14 26h12l-8 22 22-30h-12l8-18z" fill="${AC}"/></svg>`}
-  if(k==="off"){const st=(x,y,n)=>[0,1,2,3,4].map(i=>`<path transform="translate(${x+i*24} ${y}) scale(.9)" d="M10 0l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8L3.7 19l1.7-7L0 7.6 7 7z" fill="${i<n?AC:"#3a404a"}"/>`).join("");
-    return `<svg class="wave" viewBox="0 0 440 220" role="img" aria-label="OnlyFootballFans">
-      <rect x="60" y="34" width="320" height="152" rx="14" fill="#1b1f25" stroke="#3a404a" stroke-width="2"/>
-      <path d="M270 34v152" stroke="#3a404a" stroke-width="2" stroke-dasharray="6 6"/>
-      
-      ${st(84,92,4)}${st(84,122,5)}${st(84,152,3)}
-      <circle cx="325" cy="110" r="30" fill="#ecebe6"/><path d="M325 92l14 10-5 16h-18l-5-16z" fill="#0c0e11"/></svg>`}
-  return "";
-}
+
+
+
 
 
 
@@ -545,8 +502,9 @@ const RG={jobs:[["Studio Sorrir",4,7],["Pague Bem Brasil",7,13,[9]],["Exército 
 
 const VB={pt:{skip:"pular",now:"Neste mês",jobs:"Trabalho",prj:"Projetos",none:"nenhum neste mês",shuffle:"embaralhar",drag:"arraste os cartões",more:"ver detalhes",big:"Ampliar",prv:"Certificado anterior",nxt:"Próximo certificado",close:"Fechar",menu:"Menu",fcta:"Falar no LinkedIn ↗",ftop:"Voltar ao início ↑",hint:"passe o cursor numa ferramenta ou num projeto",same:"Projetos no mesmo período",crt:"Certificados desta experiência",crt1:"Certificado desta experiência",doing:"Em andamento"},
 en:{skip:"skip",now:"This month",jobs:"Work",prj:"Projects",none:"none this month",shuffle:"shuffle",drag:"drag the cards",more:"see details",big:"Enlarge",prv:"Previous certificate",nxt:"Next certificate",close:"Close",menu:"Menu",fcta:"Message me on LinkedIn ↗",ftop:"Back to the start ↑",hint:"hover a tool or a project",same:"Projects from the same period",crt:"Certificates from this job",crt1:"Certificate from this job",doing:"Ongoing"}};
-const TM=[[2,3],[0],[],[1],[2],[0],[0],[0],[3],[],[2],[],[],[4],[1],[0],[0],[1],[4]];
-let st={pv:0,cx:null,hot:null};
+/* onde cada ferramenta aparece, na ordem de tools: p = projeto, j = trabalho, c = certificado */
+const TM=["p2 p3 c4","p0","p0 c3","p1","p0 p2","p0","p0","p2 p3","p1","p0 p3","p3","j0","c0 c1","c2","p4","p0 p1 p2 p3","p0","p1","p4"].map(x=>x.split(" "));
+let st={cx:null,hot:null};
 const rail=$("rail"),wrap=$("wrap"),spreads=[...document.querySelectorAll(".sp")];
 let narrow=false,vert=true,vw=innerWidth,maxX=0,cur=0,tgt=0,active=0;
 const NAVN=["n1","n2","n3","n4","n5","n6"];
@@ -565,8 +523,10 @@ function render(){
   $("mbtn").textContent=menuOpen?V.close:V.menu;
   $("cv").innerHTML=`<p>${esc(L.lead)}</p>`;
   $("s1").innerHTML=`<h2>${esc(L.h1)}</h2><div class="q"><p class="big">${esc(L.about)}</p><div><dl class="kv"><div><dt class="m">${esc(L.f1)}</dt><dd>Recife, Brasil</dd></div><div><dt class="m">${esc(L.f2)}</dt><dd>${esc(L.f2v)}</dd></div><div><dt class="m">${esc(L.f3)}</dt><dd>${esc(L.f3v)}</dd></div><div><dt class="m">${esc(L.f4)}</dt><dd>${esc(L.f4v)}</dd></div></dl><div class="kp"><div><b data-n="3">0</b><span>${esc(L.kp1)}</span></div><div><b data-n="5">0</b><span>${esc(L.kp2)}</span></div></div></div></div>`;
-  $("s2").innerHTML=`<h2>${esc(L.h2)}</h2><div class="pr"><ul class="pi">${L.projs.map((p,i)=>`<li><button data-pv="${i}" class="${i===st.pv?"on":""}"><span class="m">0${i+1}</span><b>${esc(p.n)}</b></button></li>`).join("")}</ul><div class="pv" id="pv"></div></div>`;
-  prev();
+  $("s2").innerHTML=`<h2>${esc(L.h2)}</h2><ol class="pj">${L.projs.map((p,i)=>{const sh=p.cs&&p.cs.shots||[];
+    return `<li><div><h3>${esc(p.n)}</h3><ul class="us" aria-label="${esc(L.n5)}">${p.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="ds">${esc(p.d)}</p><div class="ac"><button class="btn" type="button" data-open="${i}">${esc(V.more)}</button>${p.l[0]?`<a class="btn l" href="${esc(p.l[0][1])}" target="_blank" rel="noopener">${esc(p.l[0][0])}</a>`:""}</div></div>
+    <div><button class="tela" type="button" data-open="${i}"><img src="${esc(sh[0][0])}" alt="${esc(p.n)}: ${esc(sh[0][1])}" width="1280" height="800" loading="lazy"></button>${sh.length>1?`<div class="mn">${sh.map(([src,cap],k)=>`<button type="button" data-tela="${i} ${k}" aria-pressed="${!k}" aria-label="${esc(cap)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div></li>`}).join("")}</ol>`;
+
   /* trabalhos do mais antigo ao mais novo; a linha acompanha a leitura */
   const cl0=L.certs.flatMap(c=>c[1].map(x=>x[0]));
   $("s3").innerHTML=`<div class="wk"><div class="wl"><div><h2>${esc(L.h3)}</h2></div>
@@ -582,8 +542,11 @@ function render(){
    <div class="cx" id="cx">${L.certs.map(([g,items])=>`<div><h4>${esc(g)}</h4><ul>${items.map(x=>`<li><button type="button" data-ci="${ci++}">${esc(x[0])}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
   vt.on=-1;
   playLabel();
-  $("s5").innerHTML=`<h2>${esc(L.h5)}</h2><p class="fh">${esc(matchMedia("(hover:none)").matches?(lang==="en"?"tap a tool or a project":"toque numa ferramenta ou num projeto"):V.hint)}</p><div class="fm" id="fm"><div>${L.tools.map(([g,items],gi)=>`<div class="fg"><h3>${esc(g)}</h3><ul>${items.map(([n],ii)=>{const k=L.tools.slice(0,gi).reduce((a,x)=>a+x[1].length,0)+ii;return `<li><button class="tl2" data-t="${k}">${esc(n)}</button></li>`}).join("")}</ul></div>`).join("")}</div><div class="fp">${L.projs.map((p,i)=>`<button data-fp="${i}"><b>${esc(p.n)}</b><span class="m" style="color:inherit;opacity:.7">${esc(p.t.slice(0,3).join(" · "))}</span></button>`).join("")}</div></div>`;
-  $("s6").innerHTML=`<div><h2>${esc(L.h6)}</h2><div class="ctar"><a class="btn" href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener">${esc(V.fcta)}</a><button class="btn l" type="button" data-cv="1">${esc(L.cvb)}</button><a class="btn l" href="#s0" data-go="0">${esc(V.ftop)}</a></div></div><div class="lk"><a href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener"><span>LinkedIn<small>/in/guilhermsilvestre</small></span><span>↗</span></a><a href="https://github.com/GuilhermeSilvestre23" target="_blank" rel="noopener"><span>GitHub<small>@GuilhermeSilvestre23</small></span><span>↗</span></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=lgsilvestre23@gmail.com" target="_blank" rel="noopener"><span>${esc(L.mail)}<small>lgsilvestre23@gmail.com</small></span><span>↗</span></a></div><div class="fbot"><img class="giant" src="logo-clara.png" alt="" width="1600" height="174"><footer class="ft"><span>Recife, Brasil</span><span>© 2026 Guilherme Silvestre</span></footer></div>`;
+  let ti=0;
+  const rf=r=>{const n=+r.slice(1),k=r[0];return `<button type="button" data-r="${r}" ${k==="p"?`data-open="${n}">${esc(L.projs[n].n)}`:k==="c"?`data-crt="${n}"><small>${esc(L.h5w[0])}</small>${esc(cl0[n])}`:`data-job="${n}"><small>${esc(L.h5w[1])}</small>${esc(L.tl[n][1].split(" · ")[0])}`}</button>`};
+  const tg=L.tools.map(([g,it])=>`<div><h3>${esc(g)}</h3><ul>${it.map(n=>`<li><b>${esc(n)}</b><div class="rf">${TM[ti++].map(rf).join("")}</div></li>`).join("")}</ul></div>`);
+  $("s5").innerHTML=`<h2>${esc(L.h5)}</h2><div class="tk" id="fm"><div class="lin">${tg[0]}</div><div class="gr">${tg.slice(1).join("")}</div></div>`;
+  $("s6").innerHTML=`<div><h2>${esc(L.h6)}</h2><div class="ctar"><a class="btn" href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener">${esc(V.fcta)}</a><button class="btn l" type="button" data-cv="1">${esc(L.cvb)}</button><a class="btn l" href="#s0" data-go="0">${esc(V.ftop)}</a></div></div><div class="lk"><a href="https://www.linkedin.com/in/guilhermsilvestre/" target="_blank" rel="noopener"><span>LinkedIn<small>/in/guilhermsilvestre</small></span><span>↗</span></a><a href="https://github.com/GuilhermeSilvestre23" target="_blank" rel="noopener"><span>GitHub<small>@GuilhermeSilvestre23</small></span><span>↗</span></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=lgsilvestre23@gmail.com" target="_blank" rel="noopener"><span>${esc(L.mail)}<small>lgsilvestre23@gmail.com</small></span><span>↗</span></a></div><div class="fbot"><img class="giant" src="logo-clara.png" alt="" width="1600" height="134"><footer class="ft"><span>Recife, Brasil</span><span>© 2026 Guilherme Silvestre</span></footer></div>`;
   kpis=false;onScroll();
 }
 /* a linha de leitura começa a 25% da tela e chega ao fim da lista junto com o fim da seção, sem salto */
@@ -603,18 +566,17 @@ let kpis=false;
 function countUp(){
   if(kpis)return;kpis=true;document.querySelectorAll("#s1 [data-n]").forEach(el=>{const n=+el.dataset.n;if(reduce){el.textContent=n;return}const t0=performance.now();(function f(t){const k=cl((t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
 }
-/* projetos */
-function prev(){
-  const L=T[lang],p=L.projs[st.pv],pv=$("pv");if(!pv)return;
-  pv.innerHTML=`<div class="ab">${art(p.art,L)}</div><div class="m">${esc(p.m)}</div><p>${esc(p.d)}</p><ul class="tags">${p.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><button class="more" data-open="${st.pv}">${esc(VB[lang].more)} →</button>`;
-  wave();tt();
+/* projetos: a miniatura troca a tela grande */
+function tela(b){
+  const [i,k]=b.dataset.tela.split(" ").map(Number),p=T[lang].projs[i],[src,cap]=p.cs.shots[k],im=b.closest("li").querySelector(".tela img");
+  im.src=src;im.alt=p.n+": "+cap;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
 }
 let mFrom=null;
 function openM(i){
   mFrom=document.activeElement;const L=T[lang],p=L.projs[i],V=VB[lang],c=p.cs;
   const sec=c?["prob","did","dec","res"].map((k,n)=>c[k]?`<h4>${esc(L.csl[n])}</h4><p>${esc(c[k])}</p>`:"").join("")+(c.shots||[]).map(([src,cap])=>`<figure><img src="${esc(src)}" alt="${esc(cap)}" width="1280" height="800"><figcaption>${esc(cap)}</figcaption></figure>`).join(""):"";
   $("mb").classList.remove("cert");$("mb").classList.add("case");$("modal").setAttribute("aria-label",p.n);
-  $("mb").innerHTML=`<div class="m" style="color:var(--pk)">${esc(p.m)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul class="tags">${p.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${sec}<div class="foot">${p.l.map(([t,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}<button class="btn l" data-x="1">${esc(V.close)}</button></div>`;
+  $("mb").innerHTML=`<h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul class="tags">${p.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${sec}<div class="foot">${p.l.map(([t,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}<button class="btn l" data-x="1">${esc(V.close)}</button></div>`;
   $("modal").classList.add("on");$("mb").scrollTop=0;lock();$("mb").querySelector("[data-x]").focus({preventScroll:true});
 }
 /* currículo: a imagem da página; com o PDF para baixar */
@@ -687,23 +649,20 @@ function vtDrop(e){
   if(dragged){const v=e.timeStamp-d.t<90?d.v:0,f=-v*160/(sc.clientHeight*1.15);let g=Math.round(vt.pos+f);if(g===Math.round(d.p)&&Math.abs(vt.pos-d.p)>.15)g+=Math.sign(vt.pos-d.p);vt.goal=g;vt.clock=-HOLD}
 }
 addEventListener("pointerup",vtDrop);addEventListener("pointercancel",vtDrop);
-/* ferramentas */
-function hot(kind,i){
-  const fm=$("fm");if(!fm)return;
-  fm.classList.remove("dim","dim2");fm.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"));
-  if(i==null)return;
-  if(kind==="t"){fm.classList.add("dim2");fm.querySelector(`[data-t="${i}"]`).classList.add("hl");TM[i].forEach(p=>fm.querySelector(`[data-fp="${p}"]`).classList.add("hl"))}
-  else{fm.classList.add("dim");fm.querySelector(`[data-fp="${i}"]`).classList.add("hl");TM.forEach((a,k)=>{if(a.includes(i))fm.querySelector(`[data-t="${k}"]`).classList.add("hl")})}
+/* ferramentas: apontar um projeto acende tudo o que foi usado nele */
+function hot(r){
+  const fm=$("fm");if(!fm)return;fm.classList.toggle("dim",!!r);
+  fm.querySelectorAll("li").forEach(l=>l.classList.toggle("hl",!!r&&!!l.querySelector(`[data-r="${r}"]`)));
 }
-document.addEventListener("pointerover",e=>{const t=e.target.closest("[data-t]"),p=e.target.closest("[data-fp]");if(t)hot("t",+t.dataset.t);else if(p)hot("p",+p.dataset.fp);else if(e.target.closest("#fm")===null||!e.target.closest(".tl2,[data-fp]"))hot(null)});
-document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest("[data-t]"),p=e.target.closest&&e.target.closest("[data-fp]");if(t)hot("t",+t.dataset.t);else if(p)hot("p",+p.dataset.fp)});
+document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest("[data-r]");hot(b&&b.dataset.r)});
+document.addEventListener("focusin",e=>{const b=e.target.closest("[data-r]");hot(b&&b.matches(":focus-visible")&&b.dataset.r)});
 /* cliques e entradas */
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){e.preventDefault();setMenu(false);goTo(+g.dataset.go,true);return}
   if(e.target.closest("#mbtn")){setMenu(!menuOpen);return}
-  const pv=e.target.closest("[data-pv]");if(pv){st.pv=+pv.dataset.pv;if(narrow||e.pointerType==="touch"){render();openM(st.pv)}else{document.querySelectorAll(".pi button").forEach(b=>b.classList.toggle("on",+b.dataset.pv===st.pv));prev()}return}
+  const te=e.target.closest("[data-tela]");if(te){tela(te);return}
   if(e.target.closest("[data-cv]")){openCV();return}
-  const op=e.target.closest("[data-open]");if(op){openM(+op.dataset.open);if(op.closest("#s3"))mFrom=op;return}
+  const op=e.target.closest("[data-open]");if(op){openM(+op.dataset.open);if(op.closest("#s2,#s3,#s5"))mFrom=op;return}
   if(e.target.closest("[data-x]")||e.target.id==="modal"){closeM();return}
   const cc=e.target.closest(".cc");if(cc){const i=+cc.dataset.i;if(!dragged){if(i===vtI())openCert(i);else vtGo(i)}dragged=false;return}
   const sb=e.target.closest("[data-st]");if(sb){vtGo(vtI()+ +sb.dataset.st);return}
@@ -714,7 +673,6 @@ document.addEventListener("click",e=>{
   const jo=e.target.closest("[data-job]");if(jo){const i=+jo.dataset.job;scrollTo({top:i?jobY(i):spreads[3].offsetTop,behavior:reduce?"auto":"smooth"});return}
   if(e.target.closest("#play")){vt.paused=!vt.paused;vt.clock=0;playLabel();return}
 });
-document.addEventListener("pointerover",e=>{const pv=e.target.closest("[data-pv]");if(pv&&!narrow&&e.pointerType==="mouse"&&st.pv!==+pv.dataset.pv){st.pv=+pv.dataset.pv;document.querySelectorAll(".pi button").forEach(b=>b.classList.toggle("on",+b.dataset.pv===st.pv));prev()}});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(menuOpen){setMenu(false);$("mbtn").focus()}closeM();if($("pre"))skipPre()}
   if(certI>=0&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();openCert(certI+(e.key==="ArrowRight"?1:-1));return}
